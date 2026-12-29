@@ -1,0 +1,14 @@
+{
+  "name": "cookbook",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "demo": "node build.mjs --demo",
+    "test": "node --test",
+    "verify": "node --test && node build.mjs --demo && node build.mjs"
+  }
+}

@@ -1,0 +1,71 @@
+// Builds the static book.
+//   node build.mjs          recipes/  -> dist/
+//   node build.mjs --demo   examples/ -> dist-demo/
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { checkBook, parseRecipe, splitFrontmatter } from "./src/parse.mjs";
+import { renderHome, renderRecipe } from "./src/render.mjs";
+
+const root = import.meta.dirname;
+const demo = process.argv.includes("--demo");
+const sourceDir = join(root, demo ? "examples" : "recipes");
+const outDir = join(root, demo ? "dist-demo" : "dist");
+
+async function readMarkdown(dir) {
+  const names = (await readdir(dir)).filter((name) => name.endsWith(".md")).sort();
+  return Promise.all(
+    names.map(async (name) => ({ id: name.slice(0, -3), source: await readFile(join(dir, name), "utf8") })),
+  );
+}
+
+async function loadSections() {
+  const files = await readMarkdown(join(root, "sections"));
+  return files
+    .map(({ id, source }) => {
+      const { meta, body } = splitFrontmatter(source);
+      return { id, title: meta.tytul, order: Number(meta.kolejnosc), lead: meta.opis, guide: body.trim() };
+    })
+    .sort((a, b) => a.order - b.order);
+}
+
+// Fonts go into the stylesheet as data URIs, so pages opened from disk always load them
+async function buildStyles() {
+  let css = await readFile(join(root, "src/style.css"), "utf8");
+  for (const [match, file] of css.matchAll(/url\("(fonts\/[^"]+)"\)/g)) {
+    const data = await readFile(join(root, "src", file), "base64");
+    css = css.replace(match, `url("data:font/woff2;base64,${data}")`);
+  }
+  return css;
+}
+
+// A classic script, because browsers block ES modules on file://
+async function buildScript() {
+  const quantity = await readFile(join(root, "src/quantity.mjs"), "utf8");
+  const app = await readFile(join(root, "src/app.js"), "utf8");
+  return `(() => {\n${quantity.replace(/^export /gm, "")}\n${app}\n})();\n`;
+}
+
+const sections = await loadSections();
+const parsed = (await readMarkdown(sourceDir)).map(({ id, source }) => parseRecipe(source, id));
+const recipes = parsed
+  .map(({ recipe }) => recipe)
+  .filter(Boolean)
+  .sort((a, b) => a.title.localeCompare(b.title, "pl"));
+const errors = [...parsed.flatMap((item) => item.errors), ...checkBook(recipes, sections)];
+
+if (errors.length) {
+  console.error(`${errors.join("\n")}\n\n${errors.length} error(s), nothing was built.`);
+  process.exit(1);
+}
+
+const book = { recipes, sections, demo };
+await rm(outDir, { recursive: true, force: true });
+await mkdir(join(outDir, "przepisy"), { recursive: true });
+await writeFile(join(outDir, "style.css"), await buildStyles());
+await writeFile(join(outDir, "app.js"), await buildScript());
+await writeFile(join(outDir, "index.html"), renderHome(book));
+for (const recipe of recipes) {
+  await writeFile(join(outDir, "przepisy", `${recipe.slug}.html`), renderRecipe(recipe, book));
+}
+
+console.log(`Built ${recipes.length} recipe(s): ${join(outDir, "index.html")}`);
