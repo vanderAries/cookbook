@@ -6,6 +6,7 @@ czas_pracy: 40 min
 czas_calkowity: 2 h 30 min
 ilosc: 2 słoiki | po 200 ml
 zrodlo: https://www.instagram.com/generalnie_naturalnie/ | Dżem bez cukru, janginizacja (@generalnie_naturalnie)
+zdjecie: dzem-truskawkowy-bez-cukru.jpg | Moonsun1981, Wikimedia Commons, CC BY-SA 3.0
 ---
 
 Same owoce i szczypta soli, długo odparowywane na małym ogniu. Udaje się tylko z dojrzałych, słodkich truskawek.

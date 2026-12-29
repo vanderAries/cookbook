@@ -7,6 +7,7 @@ czas_calkowity: 2 h 15 min
 kostki: 8 x 250 ml
 rodzaj_kostki: danie
 zrodlo: https://www.instagram.com/shreddedandfed/ | Moong Dal (@shreddedandfed)
+zdjecie: dal-z-fasoli-mung.jpg | AugustineKajur, Wikimedia Commons, CC BY-SA 4.0
 ---
 
 Gęsty, rozgrzewający dal z rodzinnego przepisu autorki. Tani, sycący i od początku pomyślany pod kostki.

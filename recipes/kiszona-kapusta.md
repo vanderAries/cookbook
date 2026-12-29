@@ -6,6 +6,7 @@ czas_pracy: 30 min
 czas_calkowity: 21–28 dni
 ilosc: 2 słoiki | po 900 ml
 zrodlo: Propozycja Claude, bez zewnętrznego źródła
+zdjecie: kiszona-kapusta.jpg | Alina Zienowicz, Wikimedia Commons, CC BY-SA 3.0
 ---
 
 Kapusta, sól i czas. O powodzeniu decyduje proporcja soli i to, czy wszystko jest pod sokiem.

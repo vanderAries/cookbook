@@ -7,6 +7,7 @@ czas_calkowity: 3 h 30 min
 kostki: 8 x 250 ml
 rodzaj_kostki: sos
 zrodlo: Propozycja Claude, bez zewnętrznego źródła
+zdjecie: ragu-bolonskie.jpg | FotoosVanRobin, Wikimedia Commons, CC BY-SA 2.0
 ---
 
 Gęsty sos mięsny, który dusi się sam. Po rozmrożeniu smakuje tak samo jak w dniu gotowania.

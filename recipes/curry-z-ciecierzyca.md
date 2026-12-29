@@ -7,6 +7,7 @@ czas_calkowity: 50 min
 kostki: 8 x 250 ml
 rodzaj_kostki: danie
 zrodlo: Propozycja Claude, bez zewnętrznego źródła
+zdjecie: curry-z-ciecierzyca.jpg | Simon Law, Wikimedia Commons, CC BY-SA 2.0
 ---
 
 Łagodne curry na mleku kokosowym, które w odróżnieniu od śmietany dobrze znosi mrożenie.

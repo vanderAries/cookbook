@@ -7,6 +7,7 @@ czas_calkowity: 45 min
 kostki: 8 x 250 ml
 rodzaj_kostki: dodatek
 zrodlo: Propozycja Claude, bez zewnętrznego źródła
+zdjecie: ryz-basmati.jpg | cookbookman17, Wikimedia Commons, CC BY 2.0
 ---
 
 Sypki ryż gotowy w kilka minut z mikrofalówki. Podstawa większości zestawów.
