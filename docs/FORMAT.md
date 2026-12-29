@@ -27,6 +27,7 @@ Liczby osób się nie podaje. Przelicznik na stronie skaluje `kostki` albo `ilos
 |---|---|
 | `mrozenie` | dania i składniki obiadu porcjowane w kostki |
 | `jednogarnkowe` | obiady z jednego garnka, których nie porcjuje się w kostki: gorzej się mrożą albo są lepsze na świeżo |
+| `salatki` | sałatki i bowle z własnym przepisem; miska złożona z samych kostek to zestaw w `Zestawach` |
 | `wypieki-slodkie` | słodkie rzeczy z piekarnika |
 | `wypieki-slone` | chleby, bułki, tarty wytrawne |
 | `przetwory` | kiszonki, pikle, dżemy i inne rzeczy na zapas w słoikach |

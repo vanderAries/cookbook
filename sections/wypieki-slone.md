@@ -1,5 +1,5 @@
 ---
 tytul: Wypieki słone
-kolejnosc: 4
+kolejnosc: 5
 opis: Chleby, bułki, focaccie, tarty i krakersy.
 ---

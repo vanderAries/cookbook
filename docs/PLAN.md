@@ -5,7 +5,8 @@
 - [x] Szkielet repo, format przepisu, walidator, generator strony
 - [x] Strona bazowa z działem „Do mrożenia” i szablon przepisu
 - [x] Potrzeby i sprzęt w [KUCHNIA.md](KUCHNIA.md)
-- [x] Działy: jednogarnkowe, wypieki słodkie i słone, przetwory, desery bez pieczenia, dodatki
+- [x] Działy: jednogarnkowe, sałatki i bowle, wypieki słodkie i słone, przetwory, desery bez pieczenia,
+      dodatki
 - [x] Wyszukiwanie po nazwie i składnikach, inne sposoby przygotowania i podgrzewania
 - [x] Pierwsze prawdziwe przepisy, zdjęcia dań
 - [ ] Dopracowanie wyglądu po otrzymaniu inspiracji
