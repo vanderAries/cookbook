@@ -1,10 +1,14 @@
 // ---------- batch size ----------
 
-// Recalculates amounts and the brick stack for the chosen batch size
+// Recalculates amounts, nutrition of the whole batch and the brick stack for the chosen batch size
 function applyScale(factor) {
   for (const element of document.querySelectorAll(".amount[data-unit]")) {
     const { min, max, unit } = element.dataset;
     element.textContent = formatAmount({ min: Number(min), max: Number(max), unit }, factor);
+  }
+
+  for (const cell of document.querySelectorAll(".nutrition [data-total]")) {
+    cell.textContent = formatNutrient(Number(cell.dataset.total) * factor, cell.dataset.unit);
   }
 
   const stack = document.querySelector(".stack");

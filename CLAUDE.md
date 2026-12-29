@@ -19,8 +19,9 @@ jednogarnkowe, sałatki i bowle, wypieki słodkie i słone, przetwory, desery be
 recipes/     przepisy, jeden plik = jeden przepis, nazwa pliku = adres strony
 photos/      zdjęcia dań, nazwane jak plik przepisu
 sections/    działy: tytuł, opis, poradnik
+data/        skladniki.csv — wartości odżywcze i masy miar, z których liczone jest makro
 src/         parse (format i walidacja), quantity (ilości i jednostki), search (po nazwie i składnikach),
-             markdown, render, style, app
+             nutrition (makro i ostrzeżenia), markdown, render, style, app
 build.mjs    recipes/ → dist/; strona na dział i na przepis, pierwszy dział to index.html
 test/        testy i przykładowe przepisy, na których działają (fixtures/)
 tools/       shot.sh — zrzuty ekranu w headless Chrome → tools/out/

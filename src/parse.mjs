@@ -14,6 +14,8 @@ const FIELDS = {
   // A link needs the original title: "https://… | Title"
   zrodlo: { required: true, pattern: /^(https?:\/\/\S+ \| .+|(?!https?:).+)$/ },
   ilosc: {},
+  // Turns the nutrition estimate off
+  makro: { pattern: /^nie$/ },
   kostki: { pattern: /^[1-9]\d* x [1-9]\d* ml$/ },
   zdjecie: { pattern: /^[a-z0-9-]+\.(jpg|png|webp) \| .+$/ },
   rodzaj_kostki: { pattern: new RegExp(`^(${BRICK_TYPES.join("|")})$`) },
@@ -212,6 +214,7 @@ export function parseRecipe(source, slug) {
     totalTime: meta.czas_calkowity,
     source: parseSource(meta.zrodlo),
     photo: parsePhoto(meta.zdjecie),
+    hasNutrition: !meta.makro,
     yield: parseYield(meta.ilosc),
     bricks: count ? { count, size, type: meta.rodzaj_kostki } : null,
     lead,

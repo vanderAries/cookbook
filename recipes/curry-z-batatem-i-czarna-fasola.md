@@ -25,7 +25,7 @@ Pomidorowo-kokosowe curry na czerwonej paście. Kremowe bez śmietany, więc dob
 
 ### Curry
 
-- 1 szt. | batat | mały, ok. 200 g; w oryginale japoński, o białym miąższu
+- 200 g | batat | 1 mały; w oryginale japoński, o białym miąższu
 - 2 puszki | czarna fasola | po 400 g, odsączona
 - 700 g | pomidory z puszki | rozdrobnione, albo passata
 - 400 ml | mleko kokosowe | pełnotłuste

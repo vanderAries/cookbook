@@ -30,8 +30,8 @@ Zgniecione i mocno przypieczone ziemniaki z chrupiącymi warzywami i kremowym so
 
 ### Sos
 
-- 150 g | jogurt typu greckiego | 0% tłuszczu
-- 1 łyżka | majonez | light
+- 150 g | jogurt typu greckiego 0%
+- 1 łyżka | majonez light
 - 2 ząbki | czosnek
 - 0,5 łyżki | tahini
 - 1 łyżka | sos sojowy

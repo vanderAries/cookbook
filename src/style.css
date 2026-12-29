@@ -394,6 +394,18 @@ svg.thumb { fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-linecap
 .details dt { font-weight: 700; }
 .details dd { max-width: 42rem; }
 
+.nutrition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4.5rem); }
+.nutrition table { width: 100%; align-self: start; border-collapse: collapse; }
+.nutrition th, .nutrition td { padding: 0.45rem 0; border-bottom: 1px solid var(--line); text-align: right; }
+.nutrition tr > * + * { padding-left: 1rem; }
+.nutrition thead th { color: var(--ink-soft); font-weight: 400; font-size: 1rem; }
+.nutrition tbody th { font-weight: 600; text-align: left; }
+.nutrition .part-of th { padding-left: 1.25rem; color: var(--ink-soft); font-weight: 400; }
+.risks { margin-bottom: 1.25rem; }
+.risks li + li { margin-top: 1.25rem; }
+.risk { display: table; margin-bottom: 0.4rem; padding: 0.15rem 0.7rem; border: 1.5px solid var(--ink); border-radius: 99px; font-weight: 600; }
+.risk--high { background: var(--ink); color: var(--paper); }
+
 .sets li { padding: 0.8rem 0; }
 .sets li + li { border-top: 1px solid var(--line); }
 .sets p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-top: 0.4rem; }
@@ -429,7 +441,7 @@ a.chip:not([aria-current]):hover { text-decoration: underline; }
   .row { grid-template-columns: auto auto 1fr; }
   .thumb { grid-row: span 2; }
   .row__title { grid-column: 2 / -1; }
-  .details div { grid-template-columns: minmax(0, 1fr); }
+  .details div, .nutrition { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (min-width: 48.01rem) and (min-height: 40rem) {

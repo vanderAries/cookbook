@@ -5,6 +5,7 @@ wyprobowany: nie
 czas_pracy: 30 min
 czas_calkowity: 21–28 dni
 ilosc: 2 słoiki | po 900 ml
+makro: nie
 zrodlo: Propozycja Claude, bez zewnętrznego źródła
 zdjecie: kiszona-kapusta.jpg | Alina Zienowicz, Wikimedia Commons, CC BY-SA 3.0
 ---

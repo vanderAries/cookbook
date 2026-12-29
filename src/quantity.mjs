@@ -68,6 +68,13 @@ function formatNumber(value) {
   return String(Number(value.toFixed(2))).replace(".", ",");
 }
 
+// Nutrition is an estimate, so no false precision: 5 kcal steps, decimals only below 10 g
+export function formatNutrient(value, unit) {
+  if (unit === "kcal") return `${Math.round(value / 5) * 5}\u00a0kcal`;
+  const rounded = value < 9.95 ? Number(value.toFixed(1)) : Math.round(value);
+  return `${String(rounded).replace(".", ",")}\u00a0${unit}`;
+}
+
 // ({ min: 600, max: 600, unit: "g" }, 2) -> "1,2 kg"
 export function formatAmount({ min, max, unit }, factor = 1) {
   const scale = (value) => (factor === 1 ? value : roundForUnit(value * factor, unit));

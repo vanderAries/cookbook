@@ -17,9 +17,30 @@ i [`kiszona-kapusta.md`](../recipes/kiszona-kapusta.md) (pozostałe działy). Fo
 | `zdjecie` | nie | plik z `photos/` i autor: `chili.jpg \| avocadoskillet.com`; kwadrat, ok. 1200 px; bez zdjęcia lista pokazuje rysunek garnka |
 | `kostki` | w dziale `mrozenie` | `8 x 250 ml` |
 | `rodzaj_kostki` | w dziale `mrozenie` | `danie`, `sos`, `białko`, `dodatek`, `warzywa`, `bulion` |
-| `ilosc` | poza działem `mrozenie` | ile wychodzi: `400 g`, `12 szt. \| po 60 g`, `1 forma \| tortownica 24 cm`, `2 słoiki \| po 900 ml` |
+| `ilosc` | poza działem `mrozenie` | ile wychodzi: `400 g`, `12 szt. \| po 60 g`, `700 g \| keksówka 25 cm`, `2 słoiki \| po 900 ml` |
+| `makro` | nie | `nie` wyłącza wartości odżywcze, gdy nie mają sensu, np. w kiszonkach |
 
 Liczby osób się nie podaje. Przelicznik na stronie skaluje `kostki` albo `ilosc`.
+
+## Wartości odżywcze
+
+Strona liczy je sama ze składników i tabeli [`data/skladniki.csv`](../data/skladniki.csv). W przepisie
+się ich nie wpisuje.
+
+- **Tabela:** wartości na 100 g produktu i masa miar domowych w gramach (`łyżka=15 szt.=50`).
+  Z łyżki wynika łyżeczka i mililitr. Nazwy o tych samych wartościach stoją w jednym wierszu,
+  po przecinku.
+- **Źródło** to numer produktu w bazie USDA albo `przybliżenie`. Szacowane są też: masy miar, cukry
+  wolne i cukry, których USDA dla danego produktu nie podaje.
+- **Nowy składnik** bez wiersza w tabeli albo bez masy użytej miary to błąd budowania. Produkt
+  o innym składzie ma własną nazwę: `lekkie mleko kokosowe`, `jogurt typu greckiego 0%`.
+- **Wynik** jest na kostkę, sztukę, 100 g albo 250 ml, zależnie od `kostki` i `ilosc`. Przy sztukach
+  potrzebna jest masa: `12 szt. | po 60 g`. Inne miary, np. `1 forma`, wymagają `makro: nie`.
+- **Pomijane** są składniki bez ilości, np. `do smaku`. Z zakresu brany jest środek, a składniki
+  opcjonalne się wliczają.
+- **Ostrzeżenie** pojawia się, gdy tłuszcze nasycone albo cukry dodane dają ponad 10% energii (limit
+  WHO dla całej diety) i jest ich co najmniej 1,5 g na 100 g. „Sporo” to 10–20%, „dużo” ponad 20%.
+  Cukry z owoców, warzyw i mleka się nie liczą.
 
 ## Działy
 

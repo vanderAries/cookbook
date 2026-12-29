@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { inline } from "../src/markdown.mjs";
+import { estimateNutrition, parseNutritionTable } from "../src/nutrition.mjs";
 import { checkBook, parseRecipe } from "../src/parse.mjs";
-import { formatAmount, parseAmount } from "../src/quantity.mjs";
+import { formatAmount, formatNutrient, parseAmount } from "../src/quantity.mjs";
 import { searchRecipes } from "../src/search.mjs";
 
 const example = readFileSync(new URL("./fixtures/ragu-bolonskie.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
@@ -65,6 +66,36 @@ test("recipes outside the freezer section use a yield", () => {
   assert.match(errorsOf(cabbage.replace("ilosc: 2 słoiki", "ilosc: sporo")), /needs "ilosc"/);
   assert.match(errorsOf(cabbage.replace("- Gdzie:", "- Miejsce:")), /"Przechowywanie" needs "Gdzie"/);
   assert.match(errorsOf(cabbage.replace("czas_pracy: 30 min", "czas_pracy: chwila")), /invalid value in "czas_pracy"/);
+});
+
+test("nutrition is estimated from the ingredient table", () => {
+  const table = parseNutritionTable(
+    "header\nmasło;700;1;80;50;0;0;0;0;łyżka=15;x\ncukier, miód;400;0;0;0;100;100;100;0;łyżka=12;x\nmąka;350;10;1;0;70;0;0;3;;x\n",
+  );
+  const recipe = (items, amount = "200 g") => ({
+    slug: "test",
+    yield: { amount: parseAmount(amount), note: "" },
+    ingredients: [{ items: items.map(([text, name]) => ({ amount: parseAmount(text) ?? text, name })) }],
+  });
+
+  const { nutrition } = estimateNutrition(
+    recipe([["2 łyżki", "masło"], ["1–3 łyżeczki", "miód"], ["100 g", "mąka"], ["do smaku", "sól"]]),
+    table,
+  );
+  assert.deepEqual(nutrition.portion, { label: "100\u00a0g", count: 2, grams: 100, whole: true });
+  assert.equal(nutrition.total.kcal, 210 + 32 + 350);
+  assert.equal(formatNutrient(592, "kcal"), "590\u00a0kcal");
+  assert.equal(formatNutrient(2.04, "g"), "2\u00a0g");
+  assert.equal(formatNutrient(9.96, "g"), "10\u00a0g");
+  assert.deepEqual(
+    nutrition.warnings.map(({ column, high, sources }) => [column, high, sources]),
+    [["saturated", true, ["masło"]]],
+  );
+
+  const errorOf = (...args) => estimateNutrition(recipe(...args), table).errors.join();
+  assert.match(errorOf([["1 kg", "kasza"]]), /no "kasza" in data/);
+  assert.match(errorOf([["1 garść", "mąka"]]), /no weight of "garść" for "mąka"/);
+  assert.match(errorOf([["1 kg", "mąka"]], "1 forma"), /use "makro: nie"/);
 });
 
 test("links to missing recipes are reported", () => {

@@ -5,6 +5,7 @@ wyprobowany: nie
 czas_pracy: 15 min
 czas_calkowity: 10 h
 ilosc: 1 słoik | ok. 900 ml
+makro: nie
 zrodlo: https://www.instagram.com/janfraczek.delight/ | Rzodkiewki małosolne, „Przepiśnik wyjazdowy 2” (@janfraczek.delight, @slowhop_com)
 zdjecie: rzodkiewki-malosolne.jpg | @janfraczek.delight
 ---

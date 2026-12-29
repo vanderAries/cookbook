@@ -1,7 +1,7 @@
 // HTML of every page.
 import { amountHtml, blocks, escapeHtml, inline } from "./markdown.mjs";
 import { BRICK_TYPES } from "./parse.mjs";
-import { formatAmount } from "./quantity.mjs";
+import { formatAmount, formatNutrient } from "./quantity.mjs";
 
 const BOOK_TITLE = "Książka kucharska";
 const ML_PER_STUD = 62.5;
@@ -210,6 +210,42 @@ function sourceHtml({ url, title }) {
   return `<div class="facts__source"><dt>Oryginał na ${escapeHtml(site)}</dt><dd>${link}</dd></div>`;
 }
 
+const NUTRIENT_ROWS = [
+  { column: "kcal", name: "Energia", unit: "kcal" },
+  { column: "protein", name: "Białko" },
+  { column: "fat", name: "Tłuszcz" },
+  { column: "saturated", name: "w tym nasycone", part: true },
+  { column: "carbs", name: "Węglowodany" },
+  { column: "sugars", name: "w tym cukry", part: true },
+  { column: "freeSugars", name: "w tym cukry dodane", part: true },
+  { column: "fibre", name: "Błonnik" },
+];
+const RISK_NAMES = { saturated: "tłuszczów nasyconych", freeSugars: "cukrów dodanych" };
+
+function warningItem({ column, share, high, sources }) {
+  const label = `${high ? "Dużo" : "Sporo"} ${RISK_NAMES[column]}`;
+  const text = `${Math.round(share * 100)}% energii, a zaleca się najwyżej 10%. Najwięcej z: ${sources.join(", ")}.`;
+  return `<li><strong class="risk${high ? " risk--high" : ""}">${label}</strong> ${inline(text)}</li>`;
+}
+
+function nutritionHtml({ nutrition, yield: result }) {
+  if (!nutrition) return "";
+  const { portion, total, warnings } = nutrition;
+
+  const row = ({ column, name, part, unit = "g" }) => {
+    const value = total[column];
+    const whole = `<td data-total="${value}" data-unit="${unit}">${formatNutrient(value, unit)}</td>`;
+    return `<tr${part ? ' class="part-of"' : ""}><th scope="row">${name}</th><td>${formatNutrient(value / portion.count, unit)}</td>${portion.whole ? whole : ""}</tr>`;
+  };
+  const wholeHead = portion.whole ? `<th scope="col">Całość, ${amountHtml(result.amount)}</th>` : "";
+  const list = warnings.length ? `<ul class="risks">${warnings.map(warningItem).join("")}</ul>` : "";
+
+  return `<div class="nutrition">
+<table><thead><tr><td></td><th scope="col">${portion.label}</th>${wholeHead}</tr></thead><tbody>${NUTRIENT_ROWS.map(row).join("")}</tbody></table>
+<div>${list}<p class="note">Szacunek policzony ze składników. Nie obejmuje tego, co dodaje się do smaku i do podania.</p></div>
+</div>`;
+}
+
 function setItem({ name, text }, link) {
   const parts = text.split(" + ").map((part, index) => {
     const plus = index ? '<span class="plus">+</span> ' : "";
@@ -262,7 +298,8 @@ ${yieldPanel(recipe)}
 <section class="cook__ingredients" aria-labelledby="skladniki"><h2 id="skladniki">Składniki</h2>${recipe.ingredients.map(ingredientGroup).join("")}</section>
 <section aria-labelledby="przygotowanie"><h2 id="przygotowanie">Przygotowanie</h2><ol class="steps">${recipe.steps.map((step) => `<li>${inline(step, link)}</li>`).join("")}</ol></section>
 </div>
-${block("inne-sposoby", "Inne sposoby", details(recipe.methods))}
+${block("wartosci", "Wartości odżywcze", nutritionHtml(recipe))}
+${block("inne-sposoby","Inne sposoby", details(recipe.methods))}
 ${block("przechowywanie", "Przechowywanie", details(recipe.storage))}
 ${block("mrozenie", "Mrożenie", details(recipe.freezing))}
 ${block("zestawy", "Zestawy", sets.length ? `<ul class="sets">${sets.map((set) => setItem(set, link)).join("")}</ul>` : "")}

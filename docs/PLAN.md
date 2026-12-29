@@ -9,6 +9,7 @@
       dodatki
 - [x] Wyszukiwanie po nazwie i składnikach, inne sposoby przygotowania i podgrzewania
 - [x] Pierwsze prawdziwe przepisy, zdjęcia dań
+- [x] Szacunkowe wartości odżywcze i ostrzeżenia o tłuszczach nasyconych i cukrach dodanych
 - [ ] Dopracowanie wyglądu po otrzymaniu inspiracji
 
 ## Decyzje
@@ -22,6 +23,7 @@
 | Sześć rodzajów kostek, każdy z kolorem | rodzaj decyduje o tym, co z czym połączyć |
 | Wynik przepisu w wadze, objętości albo sztukach, bez liczby osób | porcja na osobę jest trudna do oszacowania |
 | Osobna strona na dział, wspólny nagłówek z zakładkami i wyszukiwarką | wszystkie działy na jednej stronie to za dużo naraz |
+| Wartości odżywcze liczone ze składników, nie wpisywane | zmieniają się razem z przepisem i są liczone wszędzie tak samo |
 
 ## Do rozstrzygnięcia
 
@@ -29,6 +31,11 @@
 - Oznaczenie dań: wegańskie, wegetariańskie, z rybą, z mięsem.
 - Zdjęcia z cudzych stron są tylko do użytku prywatnego. Przed publicznym hostingiem zastąpić własnymi
   albo usunąć.
+
+## Źródła wartości odżywczych
+
+- [USDA FoodData Central](https://fdc.nal.usda.gov/), zbiór SR Legacy (wartości na 100 g)
+- [WHO: Healthy diet](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) (limity 10% energii)
 
 ## Źródła zasad mrożenia i przetworów
 

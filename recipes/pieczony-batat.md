@@ -14,7 +14,7 @@ Słodka, zrumieniona kostka warzywna do misek, chili i curry.
 
 ## Składniki
 
-- 2 szt. | batat | średnie, razem ok. 900 g
+- 900 g | batat | 2 duże
 - 1 łyżeczka | oliwa | najlepiej w sprayu
 
 ## Przygotowanie

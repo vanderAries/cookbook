@@ -4,7 +4,7 @@ dzial: wypieki-slone
 wyprobowany: nie
 czas_pracy: 35 min
 czas_calkowity: 2 h
-ilosc: 1 forma | keksówka ok. 25 cm
+ilosc: 700 g | keksówka ok. 25 cm
 zrodlo: https://www.instagram.com/iwa.inspiruje/ | Chlebek czosnkowy z masłem, pietruszką i serem (@iwa.inspiruje)
 zdjecie: chlebek-czosnkowy.jpg | @iwa.inspiruje
 ---

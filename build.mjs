@@ -2,6 +2,7 @@
 import { existsSync } from "node:fs";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { estimateNutrition, parseNutritionTable } from "./src/nutrition.mjs";
 import { checkBook, parseRecipe, splitFrontmatter } from "./src/parse.mjs";
 import { renderRecipe, renderSection, searchIndex, sectionFile } from "./src/render.mjs";
 
@@ -51,6 +52,18 @@ async function buildScript(book) {
   return `(() => {\n${index}\n${sources.join("\n").replace(/^export /gm, "")}\n})();\n`;
 }
 
+// Sets recipe.nutrition on every valid recipe that wants it and returns the errors
+async function addNutrition(parsed) {
+  const table = parseNutritionTable(await readFile(join(root, "data/skladniki.csv"), "utf8"));
+  return parsed
+    .filter(({ recipe, errors }) => !errors.length && recipe.hasNutrition)
+    .flatMap(({ recipe }) => {
+      const { nutrition, errors } = estimateNutrition(recipe, table);
+      recipe.nutrition = nutrition;
+      return errors;
+    });
+}
+
 const sections = await loadSections();
 const parsed = (await readMarkdown(join(root, "recipes"))).map(({ id, source }) => parseRecipe(source, id));
 const recipes = parsed
@@ -60,6 +73,7 @@ const recipes = parsed
 const photos = recipes.filter((recipe) => recipe.photo);
 const errors = [
   ...parsed.flatMap((item) => item.errors),
+  ...(await addNutrition(parsed)),
   ...checkBook(recipes, sections),
   ...photos
     .filter(({ photo }) => !existsSync(join(root, "photos", photo.file)))

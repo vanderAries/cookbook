@@ -17,7 +17,7 @@ Wegański sos do makaronu, który miksuje się na surowo i gotuje tylko kilka mi
 - 800 g | szpinak | świeży
 - 1 garść | bazylia | duża
 - 8 ząbków | czosnek
-- 420 ml | mleko kokosowe | lekkie, o obniżonej zawartości tłuszczu
+- 420 ml | lekkie mleko kokosowe | o obniżonej zawartości tłuszczu
 - 840 ml | bulion warzywny
 - 45 g | skrobia kukurydziana | albo ziemniaczana
 - 30 g | płatki drożdżowe

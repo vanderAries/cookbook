@@ -30,6 +30,9 @@ Wynik: plik w `recipes/`, który przechodzi walidację, jest wierny źródłu i 
   O rzecz, która zmienia danie, zapytać.
 - **Ile wychodzi:** waga, objętość albo sztuki. Gdy źródło podaje tylko liczbę osób, oszacować masę
   gotowego dania ze składników i zgłosić to w podsumowaniu.
+- **Wartości odżywcze** liczą się same. Nowy składnik dopisać do `data/skladniki.csv` według FORMAT.md,
+  z numerem produktu USDA; gdy go tam nie ma, `przybliżenie`. Najpierw sprawdzić, czy nie jest już
+  w tabeli pod inną nazwą. Gdy źródło podaje kalorie, porównać je z wynikiem.
 - **Dostosowanie** do KUCHNIA.md: zmianę względem źródła zapisać w `Uwagi`. Dania mięsnego nie
   przerabiać na wegetariańskie bez pytania; dobry zamiennik zaproponować w podsumowaniu.
 - **Zdjęcie:** jeśli źródło ma dobre, pobrać jedno do `photos/` i podać autora w `zdjecie`. Tylko do
