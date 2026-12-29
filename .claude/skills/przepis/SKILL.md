@@ -35,8 +35,8 @@ Wynik: plik w `recipes/`, który przechodzi walidację, jest wierny źródłu i 
   w tabeli pod inną nazwą. Gdy źródło podaje kalorie, porównać je z wynikiem.
 - **Dostosowanie** do KUCHNIA.md: zmianę względem źródła zapisać w `Uwagi`. Dania mięsnego nie
   przerabiać na wegetariańskie bez pytania; dobry zamiennik zaproponować w podsumowaniu.
-- **Zdjęcie:** jeśli źródło ma dobre, pobrać jedno do `photos/` i podać autora w `zdjecie`. Tylko do
-  użytku prywatnego.
+- **Zdjęcie:** jeśli źródło ma dobre, pobrać jedno do `photos/` i podać autora w `zdjecie`. Strona
+  jest publiczna, więc lepsze jest zdjęcie własne albo na wolnej licencji.
 - **Surowa fasola** (biała, czerwona) musi być gotowana, nie tylko namoczona i upieczona: lektyny. Takich
   przepisów nie dodawać bez zmiany na fasolę gotowaną albo z puszki.
 - **Amerykańskie nazwy:** `chili powder` to łagodna mieszanka przypraw, nie czyste mielone chili; puszka

@@ -1,6 +1,6 @@
 # Książka kucharska — instrukcje dla Claude Code
 
-Prywatna książka kucharska: przepisy w Markdownie o stałym formacie, z których powstaje
+Domowa książka kucharska: przepisy w Markdownie o stałym formacie, z których powstaje
 statyczna strona HTML. **Najważniejsza jest treść: poprawne przepisy w jednym, spójnym stylu.**
 Główny dział to dania do mrożenia w kostkach, które można łączyć w zestawy. Pozostałe:
 jednogarnkowe, sałatki i bowle, wypieki słodkie i słone, przetwory, desery bez pieczenia, dodatki.
@@ -24,6 +24,7 @@ src/         parse (format i walidacja), quantity (ilości i jednostki), search 
              nutrition (makro i ostrzeżenia), markdown, render, style, app, start-* (start obu wersji)
 build.mjs    recipes/ → dist/; strona na dział i na przepis, pierwszy dział to index.html;
              ksiazka-kucharska.html to cała książka w jednym pliku, na telefon
+.github/     po każdym pushu na main testy, budowanie i publikacja dist/ na GitHub Pages
 test/        testy i przykładowe przepisy, na których działają (fixtures/)
 tools/       shot.sh — zrzuty ekranu w headless Chrome → tools/out/
 ```

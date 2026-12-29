@@ -11,6 +11,7 @@
 - [x] Pierwsze prawdziwe przepisy, zdjęcia dań
 - [x] Szacunkowe wartości odżywcze i ostrzeżenia o tłuszczach nasyconych i cukrach dodanych
 - [x] Cała książka w jednym pliku na telefon, bez hostingu
+- [x] Publiczne repo i strona na GitHub Pages
 - [ ] Dopracowanie wyglądu po otrzymaniu inspiracji
 
 ## Decyzje
@@ -30,8 +31,8 @@
 ## Do rozstrzygnięcia
 
 - Oznaczenie dań: wegańskie, wegetariańskie, z rybą, z mięsem.
-- Zdjęcia z cudzych stron są tylko do użytku prywatnego. Przed publicznym hostingiem zastąpić własnymi
-  albo usunąć.
+- Zdjęcia z cudzych stron są opublikowane bez zgody autorów, z podpisem. Stopniowo zastępować własnymi,
+  a na prośbę autora usunąć.
 
 ## Źródła wartości odżywczych
 

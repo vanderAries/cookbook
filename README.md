@@ -1,8 +1,12 @@
 # Książka kucharska
 
-**Otwieranie:** dwukrotnie kliknąć `dist/index.html`. Nie trzeba serwera ani internetu.
+**Strona:** https://vanderaries.github.io/cookbook/
 
-**Na telefonie:** skopiować jeden plik, `dist/ksiazka-kucharska.html`, i otworzyć go w przeglądarce.
+Po każdym `git push` na `main` GitHub sam sprawdza przepisy, buduje stronę i ją publikuje.
+
+**Na komputerze bez internetu:** zbudować (niżej) i dwukrotnie kliknąć `dist/index.html`.
+
+**Na telefonie bez internetu:** skopiować jeden plik, `dist/ksiazka-kucharska.html`, i otworzyć go w przeglądarce.
 Zawiera całą książkę ze zdjęciami. Folder `dist/` na Androidzie nie zadziała, bo przeglądarka nie widzi
 plików leżących obok otwartego.
 
