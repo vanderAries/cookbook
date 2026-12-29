@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git switch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(grep:*)",
+      "Bash(node --test:*)",
+      "Bash(node build.mjs:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run demo:*)",
+      "Bash(npm run verify:*)",
+      "Bash(npm test:*)",
+      "Bash(bash tools/shot.sh:*)"
+    ],
+    "ask": ["Bash(git reset --hard:*)"],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ]
+  }
+}

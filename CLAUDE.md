@@ -1,0 +1,73 @@
+# Książka kucharska — instrukcje dla Claude Code
+
+Prywatna książka kucharska: przepisy w Markdownie o stałym formacie, z których powstaje
+statyczna strona HTML. **Najważniejsza jest treść: poprawne przepisy w jednym, spójnym stylu.**
+Pierwszy dział to dania do mrożenia w kostkach, które można łączyć w zestawy.
+
+**Stan, decyzje i otwarte pytania: [docs/PLAN.md](docs/PLAN.md).** To jedyne miejsce ze stanem.
+
+| Plik | Co zawiera |
+|---|---|
+| [`docs/FORMAT.md`](docs/FORMAT.md) | format pliku przepisu i zasady stylu |
+| [`docs/KUCHNIA.md`](docs/KUCHNIA.md) | potrzeby i sprzęt, do których dostosowuje się przepisy |
+| `.claude/skills/przepis/` | `/przepis` — zamiana dowolnego źródła na przepis w tym formacie |
+
+## Układ
+
+```
+recipes/     przepisy, jeden plik = jeden przepis, nazwa pliku = adres strony
+sections/    działy: tytuł, opis, poradnik
+examples/    przykłady do podglądu szablonu i testów; nie trafiają do książki
+src/         parse (format i walidacja), quantity (ilości i jednostki), markdown, render, style, app
+build.mjs    recipes/ → dist/, z --demo examples/ → dist-demo/
+tools/       shot.sh — zrzuty ekranu w headless Chrome → tools/out/
+```
+
+## Zasady
+
+1. **Nowy albo zmieniany przepis → skill `/przepis`.** Także wtedy, gdy przepis jest po prostu
+   wklejony do rozmowy.
+2. **Nie wymyślaj treści przepisu.** Ilości, temperatury i czasy pochodzą ze źródła. Czego brakuje,
+   o to zapytaj albo oznacz jako szacunek.
+3. **Zero zależności.** Node i przeglądarka wystarczą. Strona działa offline, otwarta z dysku
+   (`file://`), więc bez CDN i bez modułów ES w przeglądarce.
+4. **Wygląd bierze się z szablonu, nie z przepisu.** W plikach przepisów nie ma HTML-a. Kolory
+   i fonty to zmienne na górze `src/style.css`.
+5. **Kolor klocka = rodzaj kostki** i nic innego. Bez rzędów kart „etykieta + duża liczba”
+   i kolorowych kropek przed nazwą.
+6. **Nowa jednostka** → `UNITS` w `src/quantity.mjs` ze wszystkimi formami odmiany.
+   **Zmiana formatu** → `src/parse.mjs`, test, `docs/FORMAT.md` i istniejące przepisy w jednym kroku.
+7. **Bez funkcji „bo się może przydać”** i bez martwego kodu.
+
+**Język.** Po polsku: przepisy (także pola i nagłówki w plikach), teksty na stronie, dokumentacja.
+Po angielsku: kod, komentarze, komunikaty narzędzi, commity. Dokumentacja bezosobowo i zwięźle.
+Komentarze krótkie, o tym, co kod robi.
+
+## Zakres decyzji
+
+- Drobna decyzja implementacyjna i operacja odwracalna: działaj, wspomnij w podsumowaniu.
+- Zmiana formatu, nowy dział, nowa funkcja strony, zmiana języka wizualnego: zapytaj.
+- Nie poszerzaj zadania przy okazji. Zauważone problemy zgłoś.
+
+## Weryfikacja
+
+```
+npm run verify    # testy + zbudowanie podglądu i książki; walidator wypisuje błędy formatu
+```
+
+Po zmianie wyglądu zrób zrzuty i oceń je przed pokazaniem:
+
+```
+bash tools/shot.sh dist-demo/index.html home 1440,1900
+bash tools/shot.sh dist-demo/przepisy/ragu-bolonskie.html recipe 390,3300
+```
+
+Pliki zmieniaj przez Edit i Write, nie przez sed ani skrypty.
+
+## Commity
+
+Conventional Commits, po angielsku, jeden logiczny krok. Zakresy: `recipe`, `format`, `ui`, `repo`,
+`docs`. Przykład: `feat(recipe): add lentil soup`.
+
+Commity mają jednego autora: hook `commit-msg` blokuje trailer `Co-Authored-By`. Po sklonowaniu:
+`git config core.hooksPath .githooks`.

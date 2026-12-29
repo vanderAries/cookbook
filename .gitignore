@@ -1,0 +1,11 @@
+# Generated pages and screenshots
+dist/
+dist-demo/
+tools/out/
+
+# Local Claude Code overrides
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
