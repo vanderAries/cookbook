@@ -2,6 +2,7 @@
 import { amountHtml, blocks, escapeHtml, inline } from "./markdown.mjs";
 import { BRICK_TYPES } from "./parse.mjs";
 import { formatAmount } from "./quantity.mjs";
+import { normalize } from "./search.mjs";
 
 const BOOK_TITLE = "Książka kucharska";
 const ML_PER_STUD = 62.5;
@@ -56,10 +57,17 @@ function brickWall(recipes) {
   return `<ul class="wall">${bricks.join("")}</ul>`;
 }
 
+// Title, brick type and ingredients
+function searchText({ title, bricks, ingredients }) {
+  const names = ingredients.flatMap((group) => group.items.map((item) => item.name));
+  const type = bricks ? [bricks.type, BRICK_INFO[bricks.type].group] : [];
+  return normalize([title, ...type, ...names].join(" "));
+}
+
 function recipeRow(recipe) {
   const { bricks } = recipe;
   const amount = bricks ? bricksText(bricks) : formatAmount(recipe.yield.amount);
-  return `<li><a class="row" href="przepisy/${recipe.slug}.html">
+  return `<li data-search="${escapeHtml(searchText(recipe))}"><a class="row" href="przepisy/${recipe.slug}.html">
 <span class="row__title">${bricks ? miniBrick(bricks.type) : ""}${escapeHtml(recipe.title)}</span>
 <span class="row__meta">${amount}</span>
 <span class="row__meta">${recipe.workTime} pracy</span>
@@ -102,7 +110,12 @@ ${guide}
 
 export function renderHome({ recipes, sections, demo }) {
   const links = sections.map(({ id, title }) => `<li><a href="#${id}">${escapeHtml(title)}</a></li>`);
-  const body = `<header class="masthead"><h1>${BOOK_TITLE}</h1><nav aria-label="Działy"><ul>${links.join("")}</ul></nav></header>
+  const search = `<div class="search" role="search">
+<label for="szukaj">Szukaj po nazwie lub składniku</label>
+<input id="szukaj" type="search" autocomplete="off" spellcheck="false">
+<p class="search__status" role="status"></p>
+</div>`;
+  const body = `<header class="masthead"><h1>${BOOK_TITLE}</h1>${recipes.length ? search : ""}<nav aria-label="Działy"><ul>${links.join("")}</ul></nav></header>
 <main>${sections.map((section) => homeSection(section, recipes)).join("\n")}</main>`;
   return page({ title: BOOK_TITLE, root: "", demo, body });
 }

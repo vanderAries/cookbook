@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { inline } from "../src/markdown.mjs";
 import { checkBook, parseRecipe } from "../src/parse.mjs";
 import { formatAmount, parseAmount } from "../src/quantity.mjs";
+import { matchesQuery, normalize } from "../src/search.mjs";
 
 const example = readFileSync(new URL("../examples/ragu-bolonskie.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const errorsOf = (source) => parseRecipe(source, "test").errors.join("\n");
@@ -60,6 +61,15 @@ test("links to missing recipes are reported", () => {
   assert.deepEqual(checkBook([recipe], [{ id: "mrozenie" }]), [
     'ragu-bolonskie.md: link to a missing recipe "ryz-basmati"',
   ]);
+});
+
+test("search ignores case and Polish letters and needs every word", () => {
+  const text = normalize("Curry z ciecierzycą, mleko kokosowe, łuskany groch");
+  assert.ok(matchesQuery(text, "MLEKO curry"));
+  assert.ok(matchesQuery(text, "luskany"));
+  assert.ok(matchesQuery(text, "ciecierzycą"));
+  assert.ok(!matchesQuery(text, "curry ryż"));
+  assert.ok(!matchesQuery(text, "kos"));
 });
 
 test("inline text is escaped", () => {

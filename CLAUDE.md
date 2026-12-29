@@ -19,7 +19,8 @@ słodkie i słone, przetwory, desery bez pieczenia, dodatki.
 recipes/     przepisy, jeden plik = jeden przepis, nazwa pliku = adres strony
 sections/    działy: tytuł, opis, poradnik
 examples/    przykłady do podglądu szablonu i testów; nie trafiają do książki
-src/         parse (format i walidacja), quantity (ilości i jednostki), markdown, render, style, app
+src/         parse (format i walidacja), quantity (ilości i jednostki), search (po nazwie i składnikach),
+             markdown, render, style, app
 build.mjs    recipes/ → dist/, z --demo examples/ → dist-demo/
 tools/       shot.sh — zrzuty ekranu w headless Chrome → tools/out/
 ```

@@ -47,9 +47,9 @@ async function buildStyles() {
 
 // A classic script, because browsers block ES modules on file://
 async function buildScript() {
-  const quantity = await readFile(join(root, "src/quantity.mjs"), "utf8");
-  const app = await readFile(join(root, "src/app.js"), "utf8");
-  return `(() => {\n${quantity.replace(/^export /gm, "")}\n${app}\n})();\n`;
+  const names = ["quantity.mjs", "search.mjs", "app.js"];
+  const sources = await Promise.all(names.map((name) => readFile(join(root, "src", name), "utf8")));
+  return `(() => {\n${sources.join("\n").replace(/^export /gm, "")}\n})();\n`;
 }
 
 const sections = await loadSections();
