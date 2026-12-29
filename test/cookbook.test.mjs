@@ -36,6 +36,16 @@ test("a valid recipe has no errors", () => {
   assert.equal(recipe.steps.length, 5);
 });
 
+test("source and photo are split into parts", () => {
+  const withMeta = (meta) => parseRecipe(example.replace(/zrodlo: .*/, meta), "test");
+  const { recipe, errors } = withMeta("zrodlo: https://example.com/ragu/ | Ragù\nzdjecie: ragu.jpg | example.com");
+  assert.deepEqual(errors, []);
+  assert.deepEqual(recipe.source, { url: "https://example.com/ragu/", title: "Ragù" });
+  assert.deepEqual(recipe.photo, { file: "ragu.jpg", credit: "example.com" });
+  assert.deepEqual(withMeta("zrodlo: Babcia").recipe.source, { url: null, title: "Babcia" });
+  assert.match(withMeta("zrodlo: Babcia\nzdjecie: ragu.jpg").errors.join(), /invalid value in "zdjecie"/);
+});
+
 test("format violations are reported", () => {
   assert.match(errorsOf(example.replace("tytul:", "nazwa:")), /unknown field "nazwa"[\s\S]*missing field "tytul"/);
   assert.match(errorsOf(example.replace("200 g | cebula", "2 szklanki | cebula")), /unknown amount "2 szklanki"/);
@@ -43,6 +53,7 @@ test("format violations are reported", () => {
   assert.match(errorsOf(example.replace("## Mrożenie", "## Mrozenie")), /unknown section "Mrozenie"/);
   assert.match(errorsOf(example.replace("{100 ml}", "{trochę}")), /unknown amount in text/);
   assert.match(errorsOf(example.replace("- W piekarniku:", "- Piekarnik:")), /unknown item in "Inne sposoby"/);
+  assert.match(errorsOf(example.replace(/zrodlo: .*/, "zrodlo: https://example.com/")), /invalid value in "zrodlo"/);
   assert.match(errorsOf(example.replace("kostki: 8 x 250 ml\n", "")), /needs "kostki"/);
 });
 

@@ -192,9 +192,17 @@ function ingredientGroup({ name, items }) {
   return `${heading}<ul class="ingredients">${items.map(ingredientItem).join("")}</ul>`;
 }
 
-function sourceHtml(source) {
-  if (!/^https?:\/\//.test(source)) return escapeHtml(source);
-  return `<a href="${escapeHtml(source)}">${escapeHtml(new URL(source).hostname.replace(/^www\./, ""))}</a>`;
+function photoHtml({ photo, title }) {
+  if (!photo) return "";
+  return `<figure class="photo"><img src="../zdjecia/${photo.file}" alt="${escapeHtml(title)}"><figcaption>Zdjęcie: ${escapeHtml(photo.credit)}</figcaption></figure>`;
+}
+
+function sourceHtml({ url, title }) {
+  if (!url) return `<div class="facts__source"><dt>Źródło</dt><dd>${escapeHtml(title)}</dd></div>`;
+
+  const site = new URL(url).hostname.replace(/^www\./, "");
+  const link = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a>`;
+  return `<div class="facts__source"><dt>Oryginał na ${escapeHtml(site)}</dt><dd>${link}</dd></div>`;
 }
 
 function setItem({ name, text }, link) {
@@ -231,17 +239,18 @@ export function renderRecipe(recipe, book) {
 
   const body = `${masthead({ root: "../", section, book, small: true })}
 <main class="recipe ${recipe.bricks ? BRICK_INFO[recipe.bricks.type].css : ""}">
-<header class="recipe__head">
+<header class="recipe__head${recipe.photo ? " recipe__head--photo" : ""}">
 <div>
 <h1>${inline(recipe.title)}</h1>
 <p class="lead">${inline(recipe.lead.replace(/\n/g, " "), link)}</p>
 <dl class="facts">
 <div><dt>Praca</dt><dd>${recipe.workTime}</dd></div>
 <div><dt>Całość</dt><dd>${recipe.totalTime}</dd></div>
-<div><dt>Źródło</dt><dd>${sourceHtml(recipe.source)}</dd></div>
+${sourceHtml(recipe.source)}
 </dl>
 ${recipe.tested ? "" : '<p class="untested">Przepis jeszcze niewypróbowany</p>'}
 </div>
+${photoHtml(recipe)}
 ${yieldPanel(recipe)}
 </header>
 <div class="cook">

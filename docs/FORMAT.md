@@ -13,7 +13,8 @@ i [`kiszona-kapusta.md`](../examples/kiszona-kapusta.md) (pozostałe działy). F
 | `wyprobowany` | tak | `tak` po ugotowaniu, wcześniej `nie` |
 | `czas_pracy` | tak | czas przy blacie i kuchence: `40 min`, `1 h 10 min` |
 | `czas_calkowity` | tak | od startu do gotowego dania, bez mrożenia; przy fermentacji `21–28 dni` |
-| `zrodlo` | tak | adres strony, tytuł książki albo osoba |
+| `zrodlo` | tak | `adres \| tytuł oryginału` albo sam tytuł książki lub osoba; na stronie pod czasami, z linkiem do oryginału |
+| `zdjecie` | nie | plik z `photos/` i autor: `chili.jpg \| avocadoskillet.com`; kwadrat, ok. 1200 px |
 | `kostki` | w dziale `mrozenie` | `8 x 250 ml` |
 | `rodzaj_kostki` | w dziale `mrozenie` | `danie`, `sos`, `białko`, `dodatek`, `warzywa`, `bulion` |
 | `ilosc` | poza działem `mrozenie` | ile wychodzi: `400 g`, `12 szt. \| po 60 g`, `1 forma \| tortownica 24 cm`, `2 słoiki \| po 900 ml` |

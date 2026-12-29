@@ -17,6 +17,7 @@ jednogarnkowe, wypieki słodkie i słone, przetwory, desery bez pieczenia, dodat
 
 ```
 recipes/     przepisy, jeden plik = jeden przepis, nazwa pliku = adres strony
+photos/      zdjęcia dań, nazwane jak plik przepisu
 sections/    działy: tytuł, opis, poradnik
 examples/    przykłady do podglądu szablonu i testów; nie trafiają do książki
 src/         parse (format i walidacja), quantity (ilości i jednostki), search (po nazwie i składnikach),

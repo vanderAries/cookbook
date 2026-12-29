@@ -32,6 +32,12 @@ Wynik: plik w `recipes/`, który przechodzi walidację, jest wierny źródłu i 
   gotowego dania ze składników i zgłosić to w podsumowaniu.
 - **Dostosowanie** do KUCHNIA.md: zmianę względem źródła zapisać w `Uwagi`. Dania mięsnego nie
   przerabiać na wegetariańskie bez pytania; dobry zamiennik zaproponować w podsumowaniu.
+- **Zdjęcie:** jeśli źródło ma dobre, pobrać jedno do `photos/` i podać autora w `zdjecie`. Tylko do
+  użytku prywatnego.
+- **Surowa fasola** (biała, czerwona) musi być gotowana, nie tylko namoczona i upieczona: lektyny. Takich
+  przepisów nie dodawać bez zmiany na fasolę gotowaną albo z puszki.
+- **Amerykańskie nazwy:** `chili powder` to łagodna mieszanka przypraw, nie czyste mielone chili; puszka
+  fasoli 15 oz to nasza 400 g (240 g po odsączeniu); `butter beans` to duża biała fasola typu Jaś.
 - Nowy przepis ma `wyprobowany: nie`, chyba że padła informacja, że był gotowany.
 
 - **Dział** wybrać z tabeli w FORMAT.md. Kroki 3 i 4 dotyczą tylko przepisów, które się mrozi albo

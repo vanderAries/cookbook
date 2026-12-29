@@ -1,7 +1,8 @@
 // Builds the static book.
 //   node build.mjs          recipes/  -> dist/
 //   node build.mjs --demo   examples/ -> dist-demo/
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { checkBook, parseRecipe, splitFrontmatter } from "./src/parse.mjs";
 import { renderRecipe, renderSection, searchIndex, sectionFile } from "./src/render.mjs";
@@ -60,7 +61,14 @@ const recipes = parsed
   .map(({ recipe }) => recipe)
   .filter(Boolean)
   .sort((a, b) => a.title.localeCompare(b.title, "pl"));
-const errors = [...parsed.flatMap((item) => item.errors), ...checkBook(recipes, sections)];
+const photos = recipes.filter((recipe) => recipe.photo);
+const errors = [
+  ...parsed.flatMap((item) => item.errors),
+  ...checkBook(recipes, sections),
+  ...photos
+    .filter(({ photo }) => !existsSync(join(root, "photos", photo.file)))
+    .map(({ slug, photo }) => `${slug}.md: missing file photos/${photo.file}`),
+];
 
 if (errors.length) {
   console.error(`${errors.join("\n")}\n\n${errors.length} error(s), nothing was built.`);
@@ -70,6 +78,7 @@ if (errors.length) {
 const book = { recipes, sections, demo };
 await rm(outDir, { recursive: true, force: true });
 await mkdir(join(outDir, "przepisy"), { recursive: true });
+await mkdir(join(outDir, "zdjecia"));
 await writeFile(join(outDir, "style.css"), await buildStyles());
 await writeFile(join(outDir, "app.js"), await buildScript(book));
 for (const section of sections) {
@@ -77,6 +86,9 @@ for (const section of sections) {
 }
 for (const recipe of recipes) {
   await writeFile(join(outDir, "przepisy", `${recipe.slug}.html`), renderRecipe(recipe, book));
+}
+for (const { photo } of photos) {
+  await copyFile(join(root, "photos", photo.file), join(outDir, "zdjecia", photo.file));
 }
 
 console.log(`Built ${recipes.length} recipe(s): ${join(outDir, "index.html")}`);

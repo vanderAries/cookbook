@@ -7,7 +7,7 @@
 - [x] Potrzeby i sprzęt w [KUCHNIA.md](KUCHNIA.md)
 - [x] Działy: jednogarnkowe, wypieki słodkie i słone, przetwory, desery bez pieczenia, dodatki
 - [x] Wyszukiwanie po nazwie i składnikach, inne sposoby przygotowania i podgrzewania
-- [ ] Pierwsze prawdziwe przepisy
+- [x] Pierwsze prawdziwe przepisy, zdjęcia dań
 - [ ] Dopracowanie wyglądu po otrzymaniu inspiracji
 
 ## Decyzje
@@ -27,7 +27,8 @@
 
 - Otwieranie książki na telefonie: odłożone na później.
 - Oznaczenie dań: wegańskie, wegetariańskie, z rybą, z mięsem.
-- Zdjęcia dań: czy mają być i skąd.
+- Zdjęcia z cudzych stron są tylko do użytku prywatnego. Przed publicznym hostingiem zastąpić własnymi
+  albo usunąć.
 
 ## Źródła zasad mrożenia i przetworów
 

@@ -11,9 +11,11 @@ const FIELDS = {
   wyprobowany: { required: true, pattern: /^(tak|nie)$/ },
   czas_pracy: { required: true, pattern: TIME },
   czas_calkowity: { required: true, pattern: TIME },
-  zrodlo: { required: true },
+  // A link needs the original title: "https://… | Title"
+  zrodlo: { required: true, pattern: /^(https?:\/\/\S+ \| .+|(?!https?:).+)$/ },
   ilosc: {},
   kostki: { pattern: /^[1-9]\d* x [1-9]\d* ml$/ },
+  zdjecie: { pattern: /^[a-z0-9-]+\.(jpg|png|webp) \| .+$/ },
   rodzaj_kostki: { pattern: new RegExp(`^(${BRICK_TYPES.join("|")})$`) },
 };
 const HEADINGS = [
@@ -78,6 +80,19 @@ function parseYield(text = "") {
   const [amountText, note = ""] = text.split("|").map((part) => part.trim());
   const amount = parseAmount(amountText);
   return amount && { amount, note };
+}
+
+// "https://… | Title" -> { url, title }; "Grandma" -> { url: null, title }
+function parseSource(text = "") {
+  const [first, title] = text.split(" | ");
+  return title ? { url: first, title } : { url: null, title: first };
+}
+
+// "chili.jpg | example.com" -> { file, credit }
+function parsePhoto(text) {
+  if (!text) return null;
+  const [file, credit] = text.split("|").map((part) => part.trim());
+  return { file, credit };
 }
 
 function splitSections(body, fail) {
@@ -195,7 +210,8 @@ export function parseRecipe(source, slug) {
     tested: meta.wyprobowany === "tak",
     workTime: meta.czas_pracy,
     totalTime: meta.czas_calkowity,
-    source: meta.zrodlo,
+    source: parseSource(meta.zrodlo),
+    photo: parsePhoto(meta.zdjecie),
     yield: parseYield(meta.ilosc),
     bricks: count ? { count, size, type: meta.rodzaj_kostki } : null,
     lead,
