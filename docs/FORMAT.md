@@ -38,6 +38,8 @@ się ich nie wpisuje.
   potrzebna jest masa: `12 szt. | po 60 g`. Inne miary, np. `1 forma`, wymagają `makro: nie`.
 - **Pomijane** są składniki bez ilości, np. `do smaku`. Z zakresu brany jest środek, a składniki
   opcjonalne się wliczają.
+- **Wykres** pokazuje, jaka część energii pochodzi z białka, węglowodanów (razem z błonnikiem)
+  i tłuszczu.
 - **Ostrzeżenie** pojawia się, gdy tłuszcze nasycone albo cukry dodane dają ponad 10% energii (limit
   WHO dla całej diety) i jest ich co najmniej 1,5 g na 100 g. „Sporo” to 10–20%, „dużo” ponad 20%.
   Cukry z owoców, warzyw i mleka się nie liczą.

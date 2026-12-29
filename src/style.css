@@ -40,6 +40,11 @@
   --veg: #5dba82;
   --stock: #69b1e8;
 
+  /* Energy chart: kept apart from the brick colours and safe for colour-blind readers */
+  --energy-protein: #009688;
+  --energy-carbs: #c96a1e;
+  --energy-fat: #7046c0;
+
   --display: "Bricolage", system-ui, sans-serif;
   --text: "Atkinson", system-ui, sans-serif;
 
@@ -324,7 +329,7 @@ svg.thumb { fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-linecap
   font-size: 0.9375rem;
 }
 
-.scale { margin: 0; padding: 0; border: 0; }
+.scale { min-width: 0; margin: 0; padding: 0; border: 0; }
 .scale legend { padding: 0; font-weight: 600; }
 .scale__options {
   display: inline-flex;
@@ -401,6 +406,15 @@ svg.thumb { fill: none; stroke: var(--ink-soft); stroke-width: 2; stroke-linecap
 .nutrition thead th { color: var(--ink-soft); font-weight: 400; font-size: 1rem; }
 .nutrition tbody th { font-weight: 600; text-align: left; }
 .nutrition .part-of th { padding-left: 1.25rem; color: var(--ink-soft); font-weight: 400; }
+.split { margin-bottom: 1.75rem; }
+.split__bar { display: flex; gap: 2px; height: 14px; margin-top: 0.9rem; border-radius: 99px; overflow: hidden; }
+.split__bar span { flex-basis: 0; background: var(--part); }
+.split ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; margin-top: 0.6rem; }
+.split li { display: flex; align-items: center; gap: 0.4rem; }
+.split li::before { content: ""; width: 5px; height: 1.1em; border-radius: 2px; background: var(--part); }
+.split--protein { --part: var(--energy-protein); }
+.split--carbs { --part: var(--energy-carbs); }
+.split--fat { --part: var(--energy-fat); }
 .risks { margin-bottom: 1.25rem; }
 .risks li + li { margin-top: 1.25rem; }
 .risk { display: table; margin-bottom: 0.4rem; padding: 0.15rem 0.7rem; border: 1.5px solid var(--ink); border-radius: 99px; font-weight: 600; }
@@ -436,6 +450,7 @@ a.chip:not([aria-current]):hover { text-decoration: underline; }
   .tabs { overflow-x: auto; scrollbar-width: none; }
   .tabs ul { flex-wrap: nowrap; }
   .wall { margin-top: 2rem; }
+  .scale label > span { padding-inline: 0.5rem; }
   .cook { gap: 2.5rem; }
   .wall { display: flex; flex-direction: column; }
   .row { grid-template-columns: auto auto 1fr; }

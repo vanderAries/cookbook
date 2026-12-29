@@ -1,10 +1,10 @@
 // Builds the static book: recipes/ -> dist/
 import { existsSync } from "node:fs";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { extname, join } from "node:path";
 import { estimateNutrition, parseNutritionTable } from "./src/nutrition.mjs";
 import { checkBook, parseRecipe, splitFrontmatter } from "./src/parse.mjs";
-import { renderRecipe, renderSection, searchIndex, sectionFile } from "./src/render.mjs";
+import { renderPage, renderRecipe, renderSection, renderSingleFile, searchIndex } from "./src/render.mjs";
 
 const root = import.meta.dirname;
 const outDir = join(root, "dist");
@@ -45,11 +45,20 @@ async function buildStyles() {
 }
 
 // A classic script, because browsers block ES modules on file://
-async function buildScript(book) {
-  const names = ["quantity.mjs", "search.mjs", "app.js"];
+async function buildScript(book, entry) {
+  const names = ["quantity.mjs", "search.mjs", "app.js", entry];
   const sources = await Promise.all(names.map((name) => readFile(join(root, "src", name), "utf8")));
   const index = `const SEARCH_INDEX = ${JSON.stringify(searchIndex(book))};`;
   return `(() => {\n${index}\n${sources.join("\n").replace(/^export /gm, "")}\n})();\n`;
+}
+
+// File name -> data URI
+async function embedPhotos(photos) {
+  const entries = photos.map(async ({ photo: { file } }) => {
+    const type = extname(file) === ".jpg" ? "jpeg" : extname(file).slice(1);
+    return [file, `data:image/${type};base64,${await readFile(join(root, "photos", file), "base64")}`];
+  });
+  return Object.fromEntries(await Promise.all(entries));
 }
 
 // Sets recipe.nutrition on every valid recipe that wants it and returns the errors
@@ -89,16 +98,20 @@ const book = { recipes, sections };
 await rm(outDir, { recursive: true, force: true });
 await mkdir(join(outDir, "przepisy"), { recursive: true });
 await mkdir(join(outDir, "zdjecia"));
-await writeFile(join(outDir, "style.css"), await buildStyles());
-await writeFile(join(outDir, "app.js"), await buildScript(book));
-for (const section of sections) {
-  await writeFile(join(outDir, sectionFile(section, sections)), renderSection(section, book));
-}
-for (const recipe of recipes) {
-  await writeFile(join(outDir, "przepisy", `${recipe.slug}.html`), renderRecipe(recipe, book));
-}
+const styles = await buildStyles();
+const pages = [
+  ...sections.map((section) => renderSection(section, book)),
+  ...recipes.map((recipe) => renderRecipe(recipe, book)),
+];
+await writeFile(join(outDir, "style.css"), styles);
+await writeFile(join(outDir, "app.js"), await buildScript(book, "start-folder.js"));
+for (const page of pages) await writeFile(join(outDir, page.path), renderPage(page));
 for (const { photo } of photos) {
   await copyFile(join(root, "photos", photo.file), join(outDir, "zdjecia", photo.file));
 }
 
-console.log(`Built ${recipes.length} recipe(s): ${join(outDir, "index.html")}`);
+const singleFile = join(outDir, "ksiazka-kucharska.html");
+const script = await buildScript(book, "start-single.js");
+await writeFile(singleFile, renderSingleFile({ pages, photos: await embedPhotos(photos), styles, script }));
+
+console.log(`Built ${recipes.length} recipe(s): ${join(outDir, "index.html")}\nFor the phone: ${singleFile}`);

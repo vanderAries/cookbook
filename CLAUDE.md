@@ -21,8 +21,9 @@ photos/      zdjęcia dań, nazwane jak plik przepisu
 sections/    działy: tytuł, opis, poradnik
 data/        skladniki.csv — wartości odżywcze i masy miar, z których liczone jest makro
 src/         parse (format i walidacja), quantity (ilości i jednostki), search (po nazwie i składnikach),
-             nutrition (makro i ostrzeżenia), markdown, render, style, app
-build.mjs    recipes/ → dist/; strona na dział i na przepis, pierwszy dział to index.html
+             nutrition (makro i ostrzeżenia), markdown, render, style, app, start-* (start obu wersji)
+build.mjs    recipes/ → dist/; strona na dział i na przepis, pierwszy dział to index.html;
+             ksiazka-kucharska.html to cała książka w jednym pliku, na telefon
 test/        testy i przykładowe przepisy, na których działają (fixtures/)
 tools/       shot.sh — zrzuty ekranu w headless Chrome → tools/out/
 ```
@@ -37,7 +38,7 @@ tools/       shot.sh — zrzuty ekranu w headless Chrome → tools/out/
    (`file://`), więc bez CDN i bez modułów ES w przeglądarce.
 4. **Wygląd bierze się z szablonu, nie z przepisu.** W plikach przepisów nie ma HTML-a. Kolory
    i fonty to zmienne na górze `src/style.css`.
-5. **Kolor klocka = rodzaj kostki** i nic innego. Bez rzędów kart „etykieta + duża liczba”
+5. **Kolor klocka = rodzaj kostki** i nic innego. Wykres energii ma własne trzy kolory. Bez rzędów kart „etykieta + duża liczba”
    i kolorowych kropek przed nazwą.
 6. **Nowa jednostka** → `UNITS` w `src/quantity.mjs` ze wszystkimi formami odmiany.
    **Zmiana formatu** → `src/parse.mjs`, test, `docs/FORMAT.md` i istniejące przepisy w jednym kroku.

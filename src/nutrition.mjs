@@ -55,6 +55,21 @@ function mainSources(parts, column, total) {
     .map(([name]) => name);
 }
 
+// Whole percentages of energy that always add up to 100. Fibre counts towards carbs.
+function energySplit({ protein, carbs, fibre, fat }) {
+  const energy = { protein: protein * 4, carbs: carbs * 4 + fibre * 2, fat: fat * 9 };
+  const sum = energy.protein + energy.carbs + energy.fat;
+  const split = Object.entries(energy).map(([column, kcal]) => {
+    const exact = (kcal / sum) * 100;
+    return { column, percent: Math.floor(exact), rest: exact % 1 };
+  });
+
+  const missing = 100 - split.reduce((total, { percent }) => total + percent, 0);
+  const byRest = [...split].sort((a, b) => b.rest - a.rest);
+  for (const item of byRest.slice(0, missing)) item.percent += 1;
+  return split.map(({ column, percent }) => ({ column, percent }));
+}
+
 function findWarnings({ portion, total, parts }) {
   return RISKS.flatMap(({ column, kcalPerGram }) => {
     const share = (total[column] * kcalPerGram) / total.kcal;
@@ -64,7 +79,7 @@ function findWarnings({ portion, total, parts }) {
   });
 }
 
-// Returns { portion, total, warnings }; total holds the values of the whole recipe
+// Returns { portion, total, split, warnings }; total holds the values of the whole recipe
 export function estimateNutrition(recipe, table) {
   const fail = (message) => ({ nutrition: null, errors: [`${recipe.slug}.md: ${message}`] });
 
@@ -86,5 +101,6 @@ export function estimateNutrition(recipe, table) {
   const total = Object.fromEntries(
     COLUMNS.map((column) => [column, parts.reduce((sum, part) => sum + part[column], 0)]),
   );
-  return { nutrition: { portion, total, warnings: findWarnings({ portion, total, parts }) }, errors: [] };
+  const warnings = findWarnings({ portion, total, parts });
+  return { nutrition: { portion, total, split: energySplit(total), warnings }, errors: [] };
 }

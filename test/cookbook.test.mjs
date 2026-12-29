@@ -5,6 +5,7 @@ import { inline } from "../src/markdown.mjs";
 import { estimateNutrition, parseNutritionTable } from "../src/nutrition.mjs";
 import { checkBook, parseRecipe } from "../src/parse.mjs";
 import { formatAmount, formatNutrient, parseAmount } from "../src/quantity.mjs";
+import { renderSingleFile } from "../src/render.mjs";
 import { searchRecipes } from "../src/search.mjs";
 
 const example = readFileSync(new URL("./fixtures/ragu-bolonskie.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
@@ -84,6 +85,11 @@ test("nutrition is estimated from the ingredient table", () => {
   );
   assert.deepEqual(nutrition.portion, { label: "100\u00a0g", count: 2, grams: 100, whole: true });
   assert.equal(nutrition.total.kcal, 210 + 32 + 350);
+  assert.deepEqual(nutrition.split, [
+    { column: "protein", percent: 7 },
+    { column: "carbs", percent: 54 },
+    { column: "fat", percent: 39 },
+  ]);
   assert.equal(formatNutrient(592, "kcal"), "590\u00a0kcal");
   assert.equal(formatNutrient(2.04, "g"), "2\u00a0g");
   assert.equal(formatNutrient(9.96, "g"), "10\u00a0g");
@@ -96,6 +102,24 @@ test("nutrition is estimated from the ingredient table", () => {
   assert.match(errorOf([["1 kg", "kasza"]]), /no "kasza" in data/);
   assert.match(errorOf([["1 garść", "mąka"]]), /no weight of "garść" for "mąka"/);
   assert.match(errorOf([["1 kg", "mąka"]], "1 forma"), /use "makro: nie"/);
+});
+
+test("the single file turns links and photos into its own addresses", () => {
+  const body =
+    '<a href="../index.html"></a><a href="ezme.html"></a><a href="#sauce"></a><a href="https://a.pl/b.html"></a>' +
+    '<div data-root="../"></div><img src="../zdjecia/ezme.jpg" alt="">';
+  const html = renderSingleFile({
+    pages: [{ path: "przepisy/ragu.html", title: "Ragù", body }],
+    photos: { "ezme.jpg": "data:image/jpeg;base64,AA" },
+    styles: "",
+    script: "",
+  });
+  const pages = JSON.parse(html.match(/const PAGES = (.*);/)[1]);
+  assert.equal(
+    pages["przepisy/ragu.html"].html,
+    '<a href="#index.html"></a><a href="#przepisy/ezme.html"></a><a href="#sauce"></a><a href="https://a.pl/b.html"></a>' +
+      '<div data-root="#"></div><img data-photo="ezme.jpg" alt="">',
+  );
 });
 
 test("links to missing recipes are reported", () => {

@@ -19,18 +19,22 @@ function applyScale(factor) {
   stack.replaceChildren(...Array.from({ length: count }, () => brick.cloneNode()));
 }
 
-for (const input of document.querySelectorAll('input[name="scale"]')) {
-  input.addEventListener("change", () => applyScale(Number(input.value)));
-  // Browsers may restore the previous choice after a reload
-  if (input.checked) applyScale(Number(input.value));
+function setUpScale() {
+  for (const input of document.querySelectorAll('input[name="scale"]')) {
+    input.addEventListener("change", () => applyScale(Number(input.value)));
+    // Browsers may restore the previous choice after a reload
+    if (input.checked) applyScale(Number(input.value));
+  }
 }
 
 // ---------- tabs ----------
 
 // On narrow screens the tabs scroll sideways, so the current one is brought into view
-const tabs = document.querySelector(".tabs");
-const currentTab = tabs.querySelector("[aria-current]");
-tabs.scrollLeft = currentTab.offsetLeft - (tabs.clientWidth - currentTab.offsetWidth) / 2;
+function centerCurrentTab() {
+  const tabs = document.querySelector(".tabs");
+  const current = tabs.querySelector("[aria-current]");
+  tabs.scrollLeft = current.offsetLeft - (tabs.clientWidth - current.offsetWidth) / 2;
+}
 
 // ---------- search ----------
 
@@ -108,5 +112,10 @@ function setUpSearch(search) {
   });
 }
 
-const search = document.querySelector(".search");
-if (search) setUpSearch(search);
+// ---------- start ----------
+
+function setUpPage() {
+  setUpScale();
+  const search = document.querySelector(".search");
+  if (search) setUpSearch(search);
+}

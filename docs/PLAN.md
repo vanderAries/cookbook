@@ -10,6 +10,7 @@
 - [x] Wyszukiwanie po nazwie i składnikach, inne sposoby przygotowania i podgrzewania
 - [x] Pierwsze prawdziwe przepisy, zdjęcia dań
 - [x] Szacunkowe wartości odżywcze i ostrzeżenia o tłuszczach nasyconych i cukrach dodanych
+- [x] Cała książka w jednym pliku na telefon, bez hostingu
 - [ ] Dopracowanie wyglądu po otrzymaniu inspiracji
 
 ## Decyzje
@@ -24,10 +25,10 @@
 | Wynik przepisu w wadze, objętości albo sztukach, bez liczby osób | porcja na osobę jest trudna do oszacowania |
 | Osobna strona na dział, wspólny nagłówek z zakładkami i wyszukiwarką | wszystkie działy na jednej stronie to za dużo naraz |
 | Wartości odżywcze liczone ze składników, nie wpisywane | zmieniają się razem z przepisem i są liczone wszędzie tak samo |
+| Na telefon jeden plik HTML zamiast folderu | Android daje przeglądarce dostęp tylko do otwartego pliku, bez zdjęć i stron obok |
 
 ## Do rozstrzygnięcia
 
-- Otwieranie książki na telefonie: odłożone na później.
 - Oznaczenie dań: wegańskie, wegetariańskie, z rybą, z mięsem.
 - Zdjęcia z cudzych stron są tylko do użytku prywatnego. Przed publicznym hostingiem zastąpić własnymi
   albo usunąć.

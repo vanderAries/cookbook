@@ -17,7 +17,7 @@ const BRICK_INFO = {
 };
 
 // The first section opens as the front page
-export function sectionFile(section, sections) {
+function sectionFile(section, sections) {
   return section === sections[0] ? "index.html" : `${section.id}.html`;
 }
 
@@ -42,21 +42,54 @@ ${recipes.length ? search : ""}
 </header>`;
 }
 
-function page({ title, root, body }) {
+function documentHtml({ title, head, body }) {
   return `<!doctype html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
-<link rel="stylesheet" href="${root}style.css">
+${head}
 </head>
 <body>
 ${body}
-<script src="${root}app.js"></script>
 </body>
 </html>
 `;
+}
+
+// One file of the folder version
+export function renderPage({ path, title, body }) {
+  const root = path.includes("/") ? "../" : "";
+  return documentHtml({
+    title,
+    head: `<link rel="stylesheet" href="${root}style.css">`,
+    body: `${body}\n<script src="${root}app.js"></script>`,
+  });
+}
+
+// "<" is escaped, so the data cannot close the script element
+const scriptData = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
+
+// The whole book in one file for phones. Pages are switched by the address after "#",
+// photos (file name -> data URI) are stored once and put in by the script.
+export function renderSingleFile({ pages, photos, styles, script }) {
+  const entries = pages.map(({ path, title, body }) => {
+    const html = body
+      .replace(/href="(?!https?:|#)([^"]+)"/g, (_, href) => `href="#${new URL(href, `file:///${path}`).pathname.slice(1)}"`)
+      .replace(/data-root="[^"]*"/, 'data-root="#"')
+      .replace(/ src="(?:\.\.\/)?zdjecia\/([^"]+)"/g, ' data-photo="$1"');
+    return [path, { title, html }];
+  });
+  return documentHtml({
+    title: BOOK_TITLE,
+    head: `<style>${styles}</style>`,
+    body: `<div id="page"></div>
+<script>
+const PAGES = ${scriptData(Object.fromEntries(entries))};
+const PHOTOS = ${scriptData(photos)};
+${script}</script>`,
+  });
 }
 
 function miniBrick(type) {
@@ -130,7 +163,7 @@ ${freezer ? "" : recipes.length ? recipeList(recipes) : empty}
 ${freezer ? brickWall(recipes) + (recipes.length ? groupedRecipes(recipes) : empty) : ""}
 ${guide}
 </main>`;
-  return page({ title: `${section.title} — ${BOOK_TITLE}`, root: "", body });
+  return { path: sectionFile(section, book.sections), title: `${section.title} — ${BOOK_TITLE}`, body };
 }
 
 // Data for the search box
@@ -228,9 +261,22 @@ function warningItem({ column, share, high, sources }) {
   return `<li><strong class="risk${high ? " risk--high" : ""}">${label}</strong> ${inline(text)}</li>`;
 }
 
+function energySplitHtml(split) {
+  const segments = split.map(({ column, percent }) => `<span class="split--${column}" style="flex-grow:${percent}"></span>`);
+  const labels = split.map(({ column, percent }) => {
+    const { name } = NUTRIENT_ROWS.find((row) => row.column === column);
+    return `<li class="split--${column}">${name} <b>${percent}%</b></li>`;
+  });
+  return `<div class="split">
+<h3>Skąd pochodzi energia</h3>
+<div class="split__bar" aria-hidden="true">${segments.join("")}</div>
+<ul>${labels.join("")}</ul>
+</div>`;
+}
+
 function nutritionHtml({ nutrition, yield: result }) {
   if (!nutrition) return "";
-  const { portion, total, warnings } = nutrition;
+  const { portion, total, split, warnings } = nutrition;
 
   const row = ({ column, name, part, unit = "g" }) => {
     const value = total[column];
@@ -242,7 +288,7 @@ function nutritionHtml({ nutrition, yield: result }) {
 
   return `<div class="nutrition">
 <table><thead><tr><td></td><th scope="col">${portion.label}</th>${wholeHead}</tr></thead><tbody>${NUTRIENT_ROWS.map(row).join("")}</tbody></table>
-<div>${list}<p class="note">Szacunek policzony ze składników. Nie obejmuje tego, co dodaje się do smaku i do podania.</p></div>
+<div>${energySplitHtml(split)}${list}<p class="note">Szacunek policzony ze składników. Nie obejmuje tego, co dodaje się do smaku i do podania.</p></div>
 </div>`;
 }
 
@@ -306,5 +352,5 @@ ${block("zestawy", "Zestawy", sets.length ? `<ul class="sets">${sets.map((set) =
 ${block("uwagi", "Uwagi", recipe.notes.length ? `<ul class="notes">${recipe.notes.map((note) => `<li>${inline(note, link)}</li>`).join("")}</ul>` : "")}
 </main>`;
 
-  return page({ title: `${recipe.title} — ${BOOK_TITLE}`, root: "../", body });
+  return { path: `przepisy/${recipe.slug}.html`, title: `${recipe.title} — ${BOOK_TITLE}`, body };
 }
