@@ -110,6 +110,11 @@ for (const { photo } of photos) {
   await copyFile(join(root, "photos", photo.file), join(outDir, "zdjecia", photo.file));
 }
 
+// Lets a phone install the published site as an app
+for (const file of ["manifest.webmanifest", "icon-192.png", "icon-512.png"]) {
+  await copyFile(join(root, "src/app", file), join(outDir, file));
+}
+
 const singleFile = join(outDir, "ksiazka-kucharska.html");
 const script = await buildScript(book, "start-single.js");
 await writeFile(singleFile, renderSingleFile({ pages, photos: await embedPhotos(photos), styles, script }));

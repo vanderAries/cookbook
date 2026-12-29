@@ -63,7 +63,10 @@ export function renderPage({ path, title, body }) {
   const root = path.includes("/") ? "../" : "";
   return documentHtml({
     title,
-    head: `<link rel="stylesheet" href="${root}style.css">`,
+    head: `<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="${root}icon-192.png">
+<link rel="manifest" href="${root}manifest.webmanifest">
+<link rel="stylesheet" href="${root}style.css">`,
     body: `${body}\n<script src="${root}app.js"></script>`,
   });
 }

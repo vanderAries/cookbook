@@ -21,7 +21,8 @@ photos/      zdjęcia dań, nazwane jak plik przepisu
 sections/    działy: tytuł, opis, poradnik
 data/        skladniki.csv — wartości odżywcze i masy miar, z których liczone jest makro
 src/         parse (format i walidacja), quantity (ilości i jednostki), search (po nazwie i składnikach),
-             nutrition (makro i ostrzeżenia), markdown, render, style, app, start-* (start obu wersji)
+             nutrition (makro i ostrzeżenia), markdown, render, style, app, start-* (start obu wersji),
+             app/ (manifest i ikona, dzięki którym stronę da się zainstalować na telefonie)
 build.mjs    recipes/ → dist/; strona na dział i na przepis, pierwszy dział to index.html;
              ksiazka-kucharska.html to cała książka w jednym pliku, na telefon
 .github/     po każdym pushu na main testy, budowanie i publikacja dist/ na GitHub Pages

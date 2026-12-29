@@ -1,0 +1,10 @@
+<!-- Source of icon-192.png and icon-512.png. The bricks stay in the middle, because Android crops the edges. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <path fill="#18232e" d="M0 0h512v512H0z"/>
+  <path fill="#f2705a" d="M202 152h32v-20h-32zM278 152h32v-20h-32z"/>
+  <rect fill="#f2705a" x="186" y="150" width="140" height="98" rx="10"/>
+  <path fill="#f8b739" d="M128 274h32v-20h-32zM204 274h32v-20h-32z"/>
+  <rect fill="#f8b739" x="112" y="272" width="140" height="98" rx="10"/>
+  <path fill="#5dba82" d="M276 274h32v-20h-32zM352 274h32v-20h-32z"/>
+  <rect fill="#5dba82" x="260" y="272" width="140" height="98" rx="10"/>
+</svg>

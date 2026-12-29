@@ -2,6 +2,9 @@
 
 **Strona:** https://vanderaries.github.io/cookbook/
 
+Na telefonie można ją zainstalować: menu przeglądarki → „Dodaj do ekranu głównego” → „Zainstaluj”.
+Wymaga internetu.
+
 Po każdym `git push` na `main` GitHub sam sprawdza przepisy, buduje stronę i ją publikuje.
 
 **Na komputerze bez internetu:** zbudować (niżej) i dwukrotnie kliknąć `dist/index.html`.
