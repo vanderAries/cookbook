@@ -1,5 +1,6 @@
 ---
 tytul: Desery bez pieczenia
-kolejnosc: 5
+zakladka: Desery
+kolejnosc: 6
 opis: Kremy, musy, serniki na zimno i lody. Bez włączania piekarnika.
 ---

@@ -1,5 +1,5 @@
 ---
 tytul: Wypieki słodkie
-kolejnosc: 2
+kolejnosc: 3
 opis: Ciasta, ciastka, drożdżówki i tarty.
 ---

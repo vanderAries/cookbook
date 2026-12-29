@@ -202,8 +202,8 @@ a.brick--label:hover b { text-decoration: underline; text-decoration-thickness: 
 .option__title { display: flex; align-items: center; gap: 0.65rem; font-weight: 600; }
 .option__meta { display: block; margin-top: 0.15rem; color: var(--ink-soft); font-size: 1rem; }
 
-.tabs { grid-column: 1 / -1; min-width: 0; overflow-x: auto; border-bottom: 3px solid var(--ink); scrollbar-width: none; }
-.tabs ul { display: flex; }
+.tabs { grid-column: 1 / -1; min-width: 0; border-bottom: 3px solid var(--ink); }
+.tabs ul { display: flex; flex-wrap: wrap; }
 .tabs a {
   display: block;
   padding: 0.6rem 0.95rem;
@@ -417,6 +417,8 @@ a.chip:not([aria-current]):hover { text-decoration: underline; }
 @media (max-width: 48rem) {
   .masthead, .section__head, .group, .guide__body, .recipe__head, .cook { grid-template-columns: minmax(0, 1fr); }
   .guide h4, .guide p, .guide ul { grid-column: 1; }
+  .tabs { overflow-x: auto; scrollbar-width: none; }
+  .tabs ul { flex-wrap: nowrap; }
   .wall { margin-top: 2rem; }
   .cook { gap: 2.5rem; }
   .wall { display: flex; flex-direction: column; }

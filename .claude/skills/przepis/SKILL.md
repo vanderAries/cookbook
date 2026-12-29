@@ -39,10 +39,11 @@ Wynik: plik w `recipes/`, który przechodzi walidację, jest wierny źródłu i 
 
 ## 3. Mrożenie
 
+- `mrozenie` czy `jednogarnkowe`: gdy nie padło, że danie ma być w kostkach, a pasuje do obu, zapytać.
 - Ocenić, czy danie się nadaje. Słabo mrożą się: sosy na śmietanie i mące, ugotowany makaron,
   gotowane ziemniaki, surowe warzywa, majonez, gotowane białko jaj, panierka.
 - Gdy problemem jest jeden składnik, przenieść go do `Po rozmrożeniu`. Gdy całe danie, powiedzieć
-  to wprost i zaproponować inny dział.
+  to wprost. Obiad z jednego garnka trafia wtedy do `jednogarnkowe`, z powodem w `Uwagach`.
 - **Liczba kostek:** zsumować objętość gotowego dania po odparowaniu i podzielić przez pojemność
   formy z KUCHNIA.md. To szacunek, więc zgłosić go w podsumowaniu.
 - **Trwałość:** gotowe dania 3–4 miesiące. Krócej, jeśli tak podaje źródło albo składnik szybko

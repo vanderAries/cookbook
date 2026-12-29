@@ -25,14 +25,18 @@ Liczby osób się nie podaje. Przelicznik na stronie skaluje `kostki` albo `ilos
 | Dział | Co tu trafia |
 |---|---|
 | `mrozenie` | dania i składniki obiadu porcjowane w kostki |
+| `jednogarnkowe` | obiady z jednego garnka, których nie porcjuje się w kostki: gorzej się mrożą albo są lepsze na świeżo |
 | `wypieki-slodkie` | słodkie rzeczy z piekarnika |
 | `wypieki-slone` | chleby, bułki, tarty wytrawne |
 | `przetwory` | kiszonki, pikle, dżemy i inne rzeczy na zapas w słoikach |
 | `desery` | słodkie, bez piekarnika |
 | `dodatki` | sosy na zimno, dipy, pasty, posypki; sos do odgrzania z kostki należy do `mrozenie` |
 
-Przepis należy do jednego działu. Wypiek, który dobrze się mrozi, zostaje w swoim dziale i dostaje
-sekcję `Mrożenie`.
+Przepis należy do jednego działu. Danie jednogarnkowe albo wypiek, który dobrze się mrozi, zostaje
+w swoim dziale i dostaje sekcję `Mrożenie`, bez pól `kostki` i `rodzaj_kostki`. Jeśli danie
+jednogarnkowe źle znosi mrożenie, `Uwagi` mówią dlaczego.
+
+Nazwę działu na zakładce można skrócić polem `zakladka` w pliku działu.
 
 ## Wstęp
 

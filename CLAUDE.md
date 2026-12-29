@@ -2,8 +2,8 @@
 
 Prywatna książka kucharska: przepisy w Markdownie o stałym formacie, z których powstaje
 statyczna strona HTML. **Najważniejsza jest treść: poprawne przepisy w jednym, spójnym stylu.**
-Główny dział to dania do mrożenia w kostkach, które można łączyć w zestawy. Pozostałe: wypieki
-słodkie i słone, przetwory, desery bez pieczenia, dodatki.
+Główny dział to dania do mrożenia w kostkach, które można łączyć w zestawy. Pozostałe:
+jednogarnkowe, wypieki słodkie i słone, przetwory, desery bez pieczenia, dodatki.
 
 **Stan, decyzje i otwarte pytania: [docs/PLAN.md](docs/PLAN.md).** To jedyne miejsce ze stanem.
 

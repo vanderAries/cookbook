@@ -26,7 +26,7 @@ function masthead({ root, section, book, small }) {
   const current = small ? "true" : "page";
   const tabs = sections.map((item) => {
     const state = item === section ? ` aria-current="${current}"` : "";
-    return `<li><a href="${root}${sectionFile(item, sections)}"${state}>${escapeHtml(item.title)}</a></li>`;
+    return `<li><a href="${root}${sectionFile(item, sections)}"${state}>${escapeHtml(item.tab)}</a></li>`;
   });
   const search = `<div class="search" role="search" data-root="${root}">
 <label for="szukaj">Szukaj po nazwie lub składniku</label>

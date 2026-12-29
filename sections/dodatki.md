@@ -1,5 +1,6 @@
 ---
 tytul: Dipy, sosy i dodatki
-kolejnosc: 6
+zakladka: Dipy i dodatki
+kolejnosc: 7
 opis: Zimne sosy, pasty, posypki i inne drobiazgi, które ratują prosty obiad.
 ---

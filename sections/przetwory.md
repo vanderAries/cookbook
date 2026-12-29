@@ -1,5 +1,6 @@
 ---
 tytul: Przetwory i fermentacje
-kolejnosc: 4
+zakladka: Przetwory
+kolejnosc: 5
 opis: Kiszonki, pikle, dżemy i wszystko, co dojrzewa w słoiku.
 ---

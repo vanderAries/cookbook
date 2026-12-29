@@ -26,6 +26,7 @@ async function loadSections() {
       return {
         id,
         title: meta.tytul,
+        tab: meta.zakladka ?? meta.tytul,
         order: Number(meta.kolejnosc),
         lead: meta.opis,
         guideTitle: meta.poradnik,
