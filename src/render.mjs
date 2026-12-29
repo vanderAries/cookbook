@@ -80,10 +80,17 @@ function brickWall(recipes) {
   return `<ul class="wall">${bricks.join("")}</ul>`;
 }
 
+// Small photo in the list; a drawn pot when the recipe has none
+function thumbnail({ photo }) {
+  if (photo) return `<img class="thumb" src="zdjecia/${photo.file}" alt="" width="60" height="60" loading="lazy">`;
+  return `<svg class="thumb" viewBox="0 0 60 60" aria-hidden="true"><path d="M17 28h26v13a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4zM12 32h5M43 32h5M15 24h30M30 24v-4"/></svg>`;
+}
+
 function recipeRow(recipe) {
   const { bricks } = recipe;
   const amount = bricks ? bricksText(bricks) : formatAmount(recipe.yield.amount);
   return `<li><a class="row" href="przepisy/${recipe.slug}.html">
+${thumbnail(recipe)}
 <span class="row__title">${bricks ? miniBrick(bricks.type) : ""}${escapeHtml(recipe.title)}</span>
 <span class="row__meta">${amount}</span>
 <span class="row__meta">${recipe.workTime} pracy</span>
