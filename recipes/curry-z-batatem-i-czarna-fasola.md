@@ -57,7 +57,7 @@ Pomidorowo-kokosowe curry na czerwonej paście. Kremowe bez śmietany, więc dob
 ## Zestawy
 
 - Curry z komosą: [[curry-z-batatem-i-czarna-fasola]] + 60 g suchej komosy ryżowej + limonka
-- Curry z ryżem: [[curry-z-batatem-i-czarna-fasola]] + 75 g suchego ryżu + kolendra
+- Curry z ryżem: [[curry-z-batatem-i-czarna-fasola]] + [[ryz-basmati]] + kolendra
 
 ## Uwagi
 

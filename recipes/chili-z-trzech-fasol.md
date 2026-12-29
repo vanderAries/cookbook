@@ -63,6 +63,6 @@ Gęste wegańskie chili z ciecierzycą, czarną i białą fasolą. Kakao i syrop
 
 ## Zestawy
 
-- Chili z ryżem: [[chili-z-trzech-fasol]] + 75 g suchego ryżu + awokado
+- Chili z ryżem: [[chili-z-trzech-fasol]] + [[ryz-basmati]] + awokado
 - Batat z chili: [[chili-z-trzech-fasol]] + pieczony batat + jogurt
 - Nachosy na wieczór: [[chili-z-trzech-fasol]] + [[dip-z-pieczonej-fety-i-fasoli]] + nachosy
