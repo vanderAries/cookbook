@@ -42,8 +42,7 @@ ${recipes.length ? search : ""}
 </header>`;
 }
 
-function page({ title, root, demo, body }) {
-  const banner = demo ? '<p class="demo">Podgląd na przykładowych przepisach</p>' : "";
+function page({ title, root, body }) {
   return `<!doctype html>
 <html lang="pl">
 <head>
@@ -53,7 +52,6 @@ function page({ title, root, demo, body }) {
 <link rel="stylesheet" href="${root}style.css">
 </head>
 <body>
-${banner}
 ${body}
 <script src="${root}app.js"></script>
 </body>
@@ -125,7 +123,7 @@ ${freezer ? "" : recipes.length ? recipeList(recipes) : empty}
 ${freezer ? brickWall(recipes) + (recipes.length ? groupedRecipes(recipes) : empty) : ""}
 ${guide}
 </main>`;
-  return page({ title: `${section.title} — ${BOOK_TITLE}`, root: "", demo: book.demo, body });
+  return page({ title: `${section.title} — ${BOOK_TITLE}`, root: "", body });
 }
 
 // Data for the search box
@@ -214,7 +212,7 @@ function setItem({ name, text }, link) {
 }
 
 export function renderRecipe(recipe, book) {
-  const { recipes, sections, demo } = book;
+  const { recipes, sections } = book;
   const bySlug = new Map(recipes.map((item) => [item.slug, item]));
   const section = sections.find((item) => item.id === recipe.section);
   const link = (slug) => {
@@ -264,5 +262,5 @@ ${block("zestawy", "Zestawy", sets.length ? `<ul class="sets">${sets.map((set) =
 ${block("uwagi", "Uwagi", recipe.notes.length ? `<ul class="notes">${recipe.notes.map((note) => `<li>${inline(note, link)}</li>`).join("")}</ul>` : "")}
 </main>`;
 
-  return page({ title: `${recipe.title} — ${BOOK_TITLE}`, root: "../", demo, body });
+  return page({ title: `${recipe.title} — ${BOOK_TITLE}`, root: "../", body });
 }

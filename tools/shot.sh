@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Full-page screenshot of a built page in headless Chrome.
 # Usage: tools/shot.sh <page> <name> [width,height]
-#   e.g. tools/shot.sh dist-demo/index.html home 1440,2200
+#   e.g. tools/shot.sh dist/index.html home 1440,2200
 # Output: tools/out/<name>.png
 # Headless Chrome cannot go below ~500 px wide, so narrower pages are rendered in an iframe.
 set -euo pipefail

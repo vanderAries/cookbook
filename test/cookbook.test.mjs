@@ -6,7 +6,7 @@ import { checkBook, parseRecipe } from "../src/parse.mjs";
 import { formatAmount, parseAmount } from "../src/quantity.mjs";
 import { searchRecipes } from "../src/search.mjs";
 
-const example = readFileSync(new URL("../examples/ragu-bolonskie.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const example = readFileSync(new URL("./fixtures/ragu-bolonskie.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const errorsOf = (source) => parseRecipe(source, "test").errors.join("\n");
 const plain = (text, factor) => formatAmount(parseAmount(text), factor).replace("\u00a0", " ");
 
@@ -58,7 +58,7 @@ test("format violations are reported", () => {
 });
 
 test("recipes outside the freezer section use a yield", () => {
-  const cabbage = readFileSync(new URL("../examples/kiszona-kapusta.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  const cabbage = readFileSync(new URL("./fixtures/kiszona-kapusta.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   const { recipe, errors } = parseRecipe(cabbage, "kiszona-kapusta");
   assert.deepEqual(errors, []);
   assert.deepEqual(recipe.yield, { amount: { min: 2, max: 2, unit: "słoik" }, note: "po 900 ml" });

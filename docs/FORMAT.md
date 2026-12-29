@@ -1,7 +1,7 @@
 # Format przepisu
 
-Wzory: [`ragu-bolonskie.md`](../examples/ragu-bolonskie.md) (mrożenie)
-i [`kiszona-kapusta.md`](../examples/kiszona-kapusta.md) (pozostałe działy). Format sprawdza
+Wzory: [`ragu-bolonskie.md`](../recipes/ragu-bolonskie.md) (mrożenie)
+i [`kiszona-kapusta.md`](../recipes/kiszona-kapusta.md) (pozostałe działy). Format sprawdza
 `npm run build`. Przy błędzie strona się nie buduje, a narzędzie wypisuje plik i przyczynę.
 
 ## Nagłówek

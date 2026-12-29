@@ -19,11 +19,10 @@ jednogarnkowe, wypieki słodkie i słone, przetwory, desery bez pieczenia, dodat
 recipes/     przepisy, jeden plik = jeden przepis, nazwa pliku = adres strony
 photos/      zdjęcia dań, nazwane jak plik przepisu
 sections/    działy: tytuł, opis, poradnik
-examples/    przykłady do podglądu szablonu i testów; nie trafiają do książki
 src/         parse (format i walidacja), quantity (ilości i jednostki), search (po nazwie i składnikach),
              markdown, render, style, app
-build.mjs    recipes/ → dist/, z --demo examples/ → dist-demo/; strona na dział i na przepis,
-             pierwszy dział to index.html
+build.mjs    recipes/ → dist/; strona na dział i na przepis, pierwszy dział to index.html
+test/        testy i przykładowe przepisy, na których działają (fixtures/)
 tools/       shot.sh — zrzuty ekranu w headless Chrome → tools/out/
 ```
 
@@ -56,14 +55,14 @@ Komentarze krótkie, o tym, co kod robi.
 ## Weryfikacja
 
 ```
-npm run verify    # testy + zbudowanie podglądu i książki; walidator wypisuje błędy formatu
+npm run verify    # testy + zbudowanie książki; walidator wypisuje błędy formatu
 ```
 
 Po zmianie wyglądu zrób zrzuty i oceń je przed pokazaniem:
 
 ```
-bash tools/shot.sh dist-demo/index.html home 1440,1900
-bash tools/shot.sh dist-demo/przepisy/ragu-bolonskie.html recipe 390,3300
+bash tools/shot.sh dist/index.html home 1440,1900
+bash tools/shot.sh dist/przepisy/ragu-bolonskie.html recipe 390,3300
 ```
 
 Pliki zmieniaj przez Edit i Write, nie przez sed ani skrypty.

@@ -103,14 +103,6 @@ a { color: var(--link); text-underline-offset: 0.18em; }
   clip-path: inset(50%);
 }
 
-.demo {
-  padding: 0.4rem var(--gutter);
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.9375rem;
-  text-align: center;
-}
-
 /* ---------- brick: side view, studs on top ---------- */
 
 .brick {
@@ -448,7 +440,7 @@ a.chip:not([aria-current]):hover { text-decoration: underline; }
 @media print {
   @page { margin: 14mm; }
   body { font-size: 10.5pt; }
-  .demo, .masthead, .scale, .stack, .photo { display: none; }
+  .masthead, .scale, .stack, .photo { display: none; }
   main { max-width: none; padding: 0; }
   .recipe__head { display: block; padding-block: 0 1rem; }
   .cook { grid-template-columns: 1fr 1.6fr; gap: 1.5rem; }

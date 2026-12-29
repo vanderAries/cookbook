@@ -1,6 +1,5 @@
 # Generated pages and screenshots
 dist/
-dist-demo/
 tools/out/
 
 # Local Claude Code overrides

@@ -21,7 +21,6 @@
 | Sześć rodzajów kostek, każdy z kolorem | rodzaj decyduje o tym, co z czym połączyć |
 | Wynik przepisu w wadze, objętości albo sztukach, bez liczby osób | porcja na osobę jest trudna do oszacowania |
 | Osobna strona na dział, wspólny nagłówek z zakładkami i wyszukiwarką | wszystkie działy na jednej stronie to za dużo naraz |
-| Przykłady poza `recipes/` | książka zawiera tylko prawdziwe przepisy |
 
 ## Do rozstrzygnięcia
 
@@ -38,4 +37,6 @@
 - [Penn State Extension: Let's Preserve Sauerkraut](https://extension.psu.edu/lets-preserve-sauerkraut)
 - [CDC: Home Canning and Botulism](https://www.cdc.gov/foodsafety/communication/home-canning-and-botulism.html)
 - [Penn State: Critical Food Safety Issues](https://webarchive.library.unt.edu/eot2008/20090116135859/http:/foodsafety.cas.psu.edu/Safety_issues.html) (pakowanie próżniowe)
+- [NCHFP: Canning Fruit-Based Baby Foods](https://nchfp.uga.edu/how/can/general-information/canning-fruit-based-baby-foods/) (przeciery owocowe bez cukru, czas pasteryzacji)
+- [NCHFP: Dry Canning Raw Vegetables is an Unsafe Practice](https://nchfp.uga.edu/blog/dry-canning-raw-vegetables-is-an-unsafe-practice) (suche ciepło działa słabiej niż woda)
 - [Oregon State University Extension, SP 50-766](https://extension.oregonstate.edu/es/catalog/sp-50-766-foods-do-not-freeze-well)

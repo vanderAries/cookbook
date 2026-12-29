@@ -1,6 +1,4 @@
-// Builds the static book.
-//   node build.mjs          recipes/  -> dist/
-//   node build.mjs --demo   examples/ -> dist-demo/
+// Builds the static book: recipes/ -> dist/
 import { existsSync } from "node:fs";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -8,9 +6,7 @@ import { checkBook, parseRecipe, splitFrontmatter } from "./src/parse.mjs";
 import { renderRecipe, renderSection, searchIndex, sectionFile } from "./src/render.mjs";
 
 const root = import.meta.dirname;
-const demo = process.argv.includes("--demo");
-const sourceDir = join(root, demo ? "examples" : "recipes");
-const outDir = join(root, demo ? "dist-demo" : "dist");
+const outDir = join(root, "dist");
 
 async function readMarkdown(dir) {
   const names = (await readdir(dir)).filter((name) => name.endsWith(".md")).sort();
@@ -56,7 +52,7 @@ async function buildScript(book) {
 }
 
 const sections = await loadSections();
-const parsed = (await readMarkdown(sourceDir)).map(({ id, source }) => parseRecipe(source, id));
+const parsed = (await readMarkdown(join(root, "recipes"))).map(({ id, source }) => parseRecipe(source, id));
 const recipes = parsed
   .map(({ recipe }) => recipe)
   .filter(Boolean)
@@ -75,7 +71,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-const book = { recipes, sections, demo };
+const book = { recipes, sections };
 await rm(outDir, { recursive: true, force: true });
 await mkdir(join(outDir, "przepisy"), { recursive: true });
 await mkdir(join(outDir, "zdjecia"));
