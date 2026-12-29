@@ -39,12 +39,17 @@ Gęsty sos mięsny, który dusi się sam. Po rozmrożeniu smakuje tak samo jak w
 4. **Duszenie.** Dodać pomidory, koncentrat, liście laurowe i {100 ml} wody. Dusić pod uchyloną pokrywką 2 godziny na najmniejszym ogniu, mieszając co pół godziny.
 5. **Mleko.** Wlać mleko i dusić jeszcze 30 minut bez pokrywki. Sos jest gotowy, gdy łyżka zostawia ślad na dnie garnka. Doprawić.
 
+## Inne sposoby
+
+- W piekarniku: Po dodaniu pomidorów przykryć garnek i wstawić na 2,5 godziny do 150°C (góra–dół). Nie trzeba mieszać. Mleko dodać na ostatnie 30 minut i zdjąć pokrywkę.
+
 ## Mrożenie
 
 - Porcjowanie: Wyjąć liście laurowe, ostudzić i rozłożyć do form po 250 ml.
 - Trwałość: 3–4 miesiące
 - Rozmrażanie: Niepotrzebne. Można też zostawić na noc w lodówce.
 - Podgrzewanie: Pod przykryciem na małym ogniu z 2 łyżkami wody, około 12 minut, aż sos się zagotuje.
+- W mikrofalówce: Pod przykryciem 4–5 minut, w połowie przemieszać. Sos ma być gorący także w środku.
 - Po rozmrożeniu: Świeżo starty parmezan i łyżka wody z makaronu.
 
 ## Zestawy

@@ -164,20 +164,25 @@ a.brick--label:hover b { text-decoration: underline; text-decoration-thickness: 
   line-height: 0.95;
 }
 
+.masthead ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; margin-top: 2rem; }
+.masthead a { font-weight: 600; }
+
 .chapter { padding-top: 2rem; border-top: 3px solid var(--ink); }
+.chapter + .chapter { margin-top: 4rem; }
 .chapter__head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 0.75rem 2rem;
-  margin-bottom: 3rem;
 }
 .chapter__head h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+.chapter__head .rows { margin-top: 1.75rem; }
 
 /* Running bond: joints of one row never meet the joints of the next */
 .wall {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 15px 4px;
+  margin-top: 3rem;
   padding-top: 11px;
 }
 .wall li:nth-child(1) { grid-column: span 5; }
@@ -187,7 +192,8 @@ a.brick--label:hover b { text-decoration: underline; text-decoration-thickness: 
 .wall li:nth-child(5) { grid-column: span 5; }
 .wall li:nth-child(6) { grid-column: span 4; }
 
-.empty { margin-top: 2.5rem; color: var(--ink-soft); font-size: 1.25rem; }
+.empty { margin-top: 1.25rem; color: var(--ink-soft); }
+.wall + .empty { margin-top: 2rem; }
 
 .group {
   display: grid;
@@ -214,19 +220,26 @@ a.brick--label:hover b { text-decoration: underline; text-decoration-thickness: 
 .row:hover .row__title { color: var(--link); }
 
 .guide {
+  margin-top: 3rem;
+  border-radius: var(--radius);
+  background: var(--frost);
+}
+.guide summary {
+  padding: 1rem clamp(1rem, 3vw, 2.25rem);
+  font: 700 1.1875rem/1.2 var(--display);
+  cursor: pointer;
+}
+.guide__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   gap: 0.75rem 2rem;
-  margin-top: 4rem;
-  padding: 2rem clamp(1rem, 3vw, 2.25rem);
-  border-radius: var(--radius);
-  background: var(--frost);
+  padding: 1rem clamp(1rem, 3vw, 2.25rem) 2rem;
 }
 .guide h4 { grid-column: 1; padding-top: 0.1rem; }
 .guide p, .guide ul { grid-column: 2; max-width: 42rem; }
 .guide li + li { margin-top: 0.45rem; }
 .guide p, .guide ul { margin-bottom: 1rem; }
-.guide > :last-child { margin-bottom: 0; }
+.guide__body > :last-child { margin-bottom: 0; }
 
 /* ---------- recipe ---------- */
 
@@ -264,6 +277,7 @@ a.brick--label:hover b { text-decoration: underline; text-decoration-thickness: 
 .scale legend { padding: 0; font-weight: 600; }
 .scale__options {
   display: inline-flex;
+  max-width: 100%;
   margin-top: 0.5rem;
   border: 1.5px solid var(--ink);
   border-radius: var(--radius);
@@ -272,7 +286,7 @@ a.brick--label:hover b { text-decoration: underline; text-decoration-thickness: 
 .scale label { position: relative; cursor: pointer; }
 .scale label + label { border-left: 1.5px solid var(--ink); }
 .scale input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.scale label > span { display: block; min-width: 3.4rem; padding: 0.5rem 0.8rem; font-weight: 600; text-align: center; }
+.scale label > span { display: block; min-width: 3.4rem; padding: 0.5rem 0.75rem; font-weight: 600; text-align: center; }
 .scale label:hover > span { background: var(--frost); }
 .scale input:checked + span { background: var(--ink); color: var(--paper); }
 .scale input:focus-visible + span { outline: 3px solid var(--link); outline-offset: -4px; }
@@ -288,6 +302,7 @@ a.brick--label:hover b { text-decoration: underline; text-decoration-thickness: 
 }
 .cook h2 { margin-bottom: 1.25rem; }
 
+.cook h2 + .ingredients { margin-top: -0.5rem; }
 .ingredients + h3 { margin-top: 1.75rem; }
 .ingredients { margin-top: 0.4rem; }
 .ingredients li { border-bottom: 1px solid var(--line); }
@@ -318,15 +333,15 @@ a.brick--label:hover b { text-decoration: underline; text-decoration-thickness: 
 .block { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .block h2 { margin-bottom: 1.25rem; }
 
-.freezing {
+.details {
   padding: 0.6rem clamp(1rem, 3vw, 2rem);
   border-radius: var(--radius);
   background: var(--frost);
 }
-.freezing div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.1rem 1.5rem; padding: 0.7rem 0; }
-.freezing div + div { border-top: 1px solid var(--line); }
-.freezing dt { font-weight: 700; }
-.freezing dd { max-width: 42rem; }
+.details div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.1rem 1.5rem; padding: 0.7rem 0; }
+.details div + div { border-top: 1px solid var(--line); }
+.details dt { font-weight: 700; }
+.details dd { max-width: 42rem; }
 
 .sets li { padding: 0.8rem 0; }
 .sets li + li { border-top: 1px solid var(--line); }
@@ -350,14 +365,14 @@ a.chip:not([aria-current]):hover { text-decoration: underline; }
 /* ---------- small screens and print ---------- */
 
 @media (max-width: 48rem) {
-  .chapter__head, .group, .guide, .recipe__head, .cook { grid-template-columns: minmax(0, 1fr); }
+  .chapter__head, .group, .guide__body, .recipe__head, .cook { grid-template-columns: minmax(0, 1fr); }
   .guide h4, .guide p, .guide ul { grid-column: 1; }
-  .chapter__head { margin-bottom: 2rem; }
+  .wall { margin-top: 2rem; }
   .cook { gap: 2.5rem; }
   .wall { display: flex; flex-direction: column; }
   .row { grid-template-columns: auto 1fr; }
   .row__title { grid-column: 1 / -1; }
-  .freezing div { grid-template-columns: minmax(0, 1fr); }
+  .details div { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (min-width: 48.01rem) and (min-height: 40rem) {
@@ -376,5 +391,5 @@ a.chip:not([aria-current]):hover { text-decoration: underline; }
   .recipe__head { display: block; padding-block: 0 1rem; }
   .cook { grid-template-columns: 1fr 1.6fr; gap: 1.5rem; }
   .cook__ingredients { position: static; max-height: none; }
-  .steps li, .freezing div, .sets li { break-inside: avoid; }
+  .steps li, .details div, .sets li { break-inside: avoid; }
 }

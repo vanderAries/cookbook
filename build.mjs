@@ -23,7 +23,14 @@ async function loadSections() {
   return files
     .map(({ id, source }) => {
       const { meta, body } = splitFrontmatter(source);
-      return { id, title: meta.tytul, order: Number(meta.kolejnosc), lead: meta.opis, guide: body.trim() };
+      return {
+        id,
+        title: meta.tytul,
+        order: Number(meta.kolejnosc),
+        lead: meta.opis,
+        guideTitle: meta.poradnik,
+        guide: body.trim(),
+      };
     })
     .sort((a, b) => a.order - b.order);
 }

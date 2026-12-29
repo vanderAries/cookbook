@@ -40,8 +40,19 @@ test("format violations are reported", () => {
   assert.match(errorsOf(example.replace("200 g | cebula", "2 szklanki | cebula")), /unknown amount "2 szklanki"/);
   assert.match(errorsOf(example.replace("- Trwałość:", "- Termin:")), /needs "Trwałość"[\s\S]*unknown item/);
   assert.match(errorsOf(example.replace("## Mrożenie", "## Mrozenie")), /unknown section "Mrozenie"/);
-  assert.match(errorsOf(example.replace("{100 ml}", "{trochę}")), /unknown amount in step/);
+  assert.match(errorsOf(example.replace("{100 ml}", "{trochę}")), /unknown amount in text/);
+  assert.match(errorsOf(example.replace("- W piekarniku:", "- Piekarnik:")), /unknown item in "Inne sposoby"/);
   assert.match(errorsOf(example.replace("kostki: 8 x 250 ml\n", "")), /needs "kostki"/);
+});
+
+test("recipes outside the freezer section use a yield", () => {
+  const cabbage = readFileSync(new URL("../examples/kiszona-kapusta.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  const { recipe, errors } = parseRecipe(cabbage, "kiszona-kapusta");
+  assert.deepEqual(errors, []);
+  assert.deepEqual(recipe.yield, { amount: { min: 2, max: 2, unit: "słoik" }, note: "po 900 ml" });
+  assert.match(errorsOf(cabbage.replace("ilosc: 2 słoiki", "ilosc: sporo")), /needs "ilosc"/);
+  assert.match(errorsOf(cabbage.replace("- Gdzie:", "- Miejsce:")), /"Przechowywanie" needs "Gdzie"/);
+  assert.match(errorsOf(cabbage.replace("czas_pracy: 30 min", "czas_pracy: chwila")), /invalid value in "czas_pracy"/);
 });
 
 test("links to missing recipes are reported", () => {

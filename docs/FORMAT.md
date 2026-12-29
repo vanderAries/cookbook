@@ -1,6 +1,7 @@
 # Format przepisu
 
-Wzór: [`examples/ragu-bolonskie.md`](../examples/ragu-bolonskie.md). Format sprawdza
+Wzory: [`ragu-bolonskie.md`](../examples/ragu-bolonskie.md) (mrożenie)
+i [`kiszona-kapusta.md`](../examples/kiszona-kapusta.md) (pozostałe działy). Format sprawdza
 `npm run build`. Przy błędzie strona się nie buduje, a narzędzie wypisuje plik i przyczynę.
 
 ## Nagłówek
@@ -11,18 +12,37 @@ Wzór: [`examples/ragu-bolonskie.md`](../examples/ragu-bolonskie.md). Format spr
 | `dzial` | tak | nazwa pliku z `sections/`, np. `mrozenie` |
 | `wyprobowany` | tak | `tak` po ugotowaniu, wcześniej `nie` |
 | `czas_pracy` | tak | czas przy blacie i kuchence: `40 min`, `1 h 10 min` |
-| `czas_calkowity` | tak | od startu do gotowego dania, bez mrożenia |
+| `czas_calkowity` | tak | od startu do gotowego dania, bez mrożenia; przy fermentacji `21–28 dni` |
 | `zrodlo` | tak | adres strony, tytuł książki albo osoba |
 | `kostki` | w dziale `mrozenie` | `8 x 250 ml` |
 | `rodzaj_kostki` | w dziale `mrozenie` | `danie`, `sos`, `białko`, `dodatek`, `warzywa`, `bulion` |
-| `porcje` | poza działem `mrozenie` | liczba |
+| `ilosc` | poza działem `mrozenie` | ile wychodzi: `400 g`, `12 szt. \| po 60 g`, `1 forma \| tortownica 24 cm`, `2 słoiki \| po 900 ml` |
+
+Liczby osób się nie podaje. Przelicznik na stronie skaluje `kostki` albo `ilosc`.
+
+## Działy
+
+| Dział | Co tu trafia |
+|---|---|
+| `mrozenie` | dania i składniki obiadu porcjowane w kostki |
+| `wypieki-slodkie` | słodkie rzeczy z piekarnika |
+| `wypieki-slone` | chleby, bułki, tarty wytrawne |
+| `przetwory` | kiszonki, pikle, dżemy i inne rzeczy na zapas w słoikach |
+| `desery` | słodkie, bez piekarnika |
+| `dodatki` | sosy na zimno, dipy, pasty, posypki; sos do odgrzania z kostki należy do `mrozenie` |
+
+Przepis należy do jednego działu. Wypiek, który dobrze się mrozi, zostaje w swoim dziale i dostaje
+sekcję `Mrożenie`.
+
+## Wstęp
 
 Pod nagłówkiem jedno lub dwa zdania: czym jest danie i co je wyróżnia.
 
 ## Sekcje
 
-Kolejność stała: `Składniki`, `Przygotowanie`, `Mrożenie`, `Zestawy`, `Uwagi`. Trzy ostatnie są
-opcjonalne, ale w dziale `mrozenie` sekcja `Mrożenie` jest obowiązkowa.
+Kolejność stała: `Składniki`, `Przygotowanie`, `Inne sposoby`, `Przechowywanie`, `Mrożenie`,
+`Zestawy`, `Uwagi`.
+Obowiązkowe są dwie pierwsze, `Mrożenie` w dziale `mrozenie` i `Przechowywanie` w dziale `przetwory`.
 
 ### Składniki
 
@@ -34,7 +54,8 @@ opcjonalne, ale w dziale `mrozenie` sekcja `Mrożenie` jest obowiązkowa.
 - Masa i objętość w `g`, `kg`, `ml`, `l`. Szklanki i miary amerykańskie przeliczyć.
 - Małe ilości: `łyżka` (15 ml), `łyżeczka` (5 ml), `szczypta`.
 - Pozostałe jednostki: `szt.`, `opak.`, `puszka`, `ząbek`, `pęczek`, `gałązka`, `liść`, `plaster`,
-  `garść`, `cm`. Przy puszce i opakowaniu masa trafia do dopisku.
+  `garść`, `cm`, a dla `ilosc` także `słoik`, `butelka`, `blacha`, `forma`. Przy puszce i opakowaniu
+  masa trafia do dopisku.
 - Zakres: `1–2 łyżki`. Bez ilości: `do smaku`, `do smażenia`, `do podania`.
 
 ### Przygotowanie
@@ -48,10 +69,25 @@ Lista numerowana. Krok zaczyna się od pogrubionego hasła: `1. **Duszenie.** Do
 - Ilości nie powtarzać. Gdy składnik dzieli się na części albo pojawia się tylko w kroku, ilość
   zapisać w klamrach: `{100 ml}`. Wtedy przelicza się razem ze składnikami.
 
+### Inne sposoby
+
+Inne sposoby pieczenia, gotowania lub smażenia, tylko gdy mają sens dla tego dania:
+`- W mikrofalówce: tekst`. Nazwa zaczyna się od „W” albo „Na”: „W piekarniku”, „Na parze”,
+„Na patelni”, „W opiekaczu”.
+
+- Główny, najlepszy sposób zostaje w `Przygotowaniu`. Tu trafia tylko to, co się różni: temperatura,
+  czas, naczynie, znak, że danie jest gotowe.
+- Jeśli sposób daje inny efekt, napisać jaki, np. „skórka będzie miękka”.
+
+### Przechowywanie
+
+`- Nazwa: tekst`. Wymagane: `Gdzie`, `Trwałość`. Opcjonalne: `Po otwarciu`.
+
 ### Mrożenie
 
 `- Nazwa: tekst`. Wymagane: `Porcjowanie`, `Trwałość`, `Rozmrażanie`, `Podgrzewanie`. Opcjonalne:
-`Po rozmrożeniu` — składniki dodawane dopiero przy podaniu.
+`Po rozmrożeniu` — składniki dodawane dopiero przy podaniu — oraz inne sposoby podgrzewania zaraz pod
+`Podgrzewanie`: `- W mikrofalówce: tekst`.
 
 Zasady wspólne dla wszystkich dań są w [`sections/mrozenie.md`](../sections/mrozenie.md). W przepisie
 zostaje tylko to, co dotyczy tego dania.

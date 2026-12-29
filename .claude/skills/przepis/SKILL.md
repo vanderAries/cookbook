@@ -22,11 +22,20 @@ Wynik: plik w `recipes/`, który przechodzi walidację, jest wierny źródłu i 
   °F → °C z zaokrągleniem do 5. Produkty sypkie z objętości na gramy według gęstości produktu.
 - **Kroki:** napisać własnymi słowami w stylu z FORMAT.md, bez wstępów i anegdot. Zachować każdy
   szczegół, który wpływa na wynik: ogień, kolejność, konsystencję, czas odpoczynku.
+- **Inne sposoby:** dodać, gdy realnie pomagają (szybciej, mniej pilnowania, lepszy efekt) i pasują do
+  sprzętu z KUCHNIA.md. Nie dodawać na siłę. To samo dotyczy podgrzewania kostek. Sposób spoza źródła
+  dostaje orientacyjny czas i znak gotowości, a w podsumowaniu informację, że nie pochodzi ze źródła.
 - **Czasy:** jeśli źródło ich nie podaje, oszacować z kroków.
 - **Braki i sprzeczności:** nie zgadywać po cichu. Drobiazg oszacować i zgłosić w podsumowaniu.
   O rzecz, która zmienia danie, zapytać.
-- **Dostosowanie** do KUCHNIA.md: zmianę względem źródła zapisać w `Uwagi`.
+- **Ile wychodzi:** waga, objętość albo sztuki. Gdy źródło podaje tylko liczbę osób, oszacować masę
+  gotowego dania ze składników i zgłosić to w podsumowaniu.
+- **Dostosowanie** do KUCHNIA.md: zmianę względem źródła zapisać w `Uwagi`. Dania mięsnego nie
+  przerabiać na wegetariańskie bez pytania; dobry zamiennik zaproponować w podsumowaniu.
 - Nowy przepis ma `wyprobowany: nie`, chyba że padła informacja, że był gotowany.
+
+- **Dział** wybrać z tabeli w FORMAT.md. Kroki 3 i 4 dotyczą tylko przepisów, które się mrozi albo
+  przechowuje.
 
 ## 3. Mrożenie
 
@@ -43,7 +52,20 @@ Wynik: plik w `recipes/`, który przechodzi walidację, jest wierny źródłu i 
 - **Zestawy:** 2–3 realne połączenia, najpierw z kostkami, które już są w książce. `[[plik]]` tylko do
   istniejących przepisów.
 
-## 4. Sprawdzenie
+## 4. Przetwory i rzeczy przechowywane
+
+Błąd w tym dziale może skończyć się zatruciem, więc każdy przepis sprawdzić w wiarygodnym źródle
+(NCHFP, USDA, uczelnie rolnicze, polskie instytucje).
+
+- **Kiszonki:** ilość soli podać w gramach i sprawdzić jej udział w masie warzyw. Kapusta: ok. 2–2,5%.
+- **Pikle, dżemy, pasteryzacja:** nie zmniejszać ilości octu, soku z cytryny ani czasu pasteryzacji.
+  Warzywa o niskiej kwasowości i dania w słoikach nie stoją w temperaturze pokojowej po zwykłej
+  pasteryzacji.
+- **Czosnek i zioła w oliwie:** lodówka i najwyżej 4 dni albo zamrażarka.
+- **Pakowanie próżniowe** nie zastępuje lodówki ani zamrażarki.
+- Gdy źródło przepisu jest z tym sprzeczne, powiedzieć o tym wprost i nie dodawać go bez decyzji.
+
+## 5. Sprawdzenie
 
 1. Porównać plik ze źródłem wiersz po wierszu: ilości, temperatury, czasy.
 2. `npm run verify`.
@@ -51,6 +73,6 @@ Wynik: plik w `recipes/`, który przechodzi walidację, jest wierny źródłu i 
    ma nietypowy układ lub długie nazwy.
 4. Commit: `feat(recipe): add …` albo `fix(recipe): …`.
 
-## 5. Podsumowanie
+## 6. Podsumowanie
 
 Krótko: co dodano, co oszacowano, co zmieniono względem źródła, o co trzeba dopytać.

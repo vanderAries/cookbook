@@ -20,7 +20,10 @@ export const UNITS = {
   plaster: ["plaster", "plastry", "plastrów", "plastra"],
   puszka: ["puszka", "puszki", "puszek", "puszki"],
   kostka: ["kostka", "kostki", "kostek", "kostki"],
-  porcja: ["porcja", "porcje", "porcji", "porcji"],
+  słoik: ["słoik", "słoiki", "słoików", "słoika"],
+  butelka: ["butelka", "butelki", "butelek", "butelki"],
+  blacha: ["blacha", "blachy", "blach", "blachy"],
+  forma: ["forma", "formy", "form", "formy"],
 };
 
 const LARGE_UNITS = { kg: ["g", 1000], l: ["ml", 1000] };

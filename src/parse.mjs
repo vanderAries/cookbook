@@ -4,20 +4,42 @@ import { parseAmount } from "./quantity.mjs";
 export const BRICK_TYPES = ["danie", "sos", "białko", "dodatek", "warzywa", "bulion"];
 
 const TEXT_AMOUNTS = ["do smaku", "do smażenia", "do podania"];
+const TIME = /^(?=\d)(\d+(–\d+)? (dzień|dni) ?)?(\d+(–\d+)? h ?)?(\d+(–\d+)? min)?$/;
 const FIELDS = {
   tytul: { required: true },
   dzial: { required: true },
   wyprobowany: { required: true, pattern: /^(tak|nie)$/ },
-  czas_pracy: { required: true, pattern: /^(\d+ h)?( ?\d+ min)?$/ },
-  czas_calkowity: { required: true, pattern: /^(\d+ h)?( ?\d+ min)?$/ },
+  czas_pracy: { required: true, pattern: TIME },
+  czas_calkowity: { required: true, pattern: TIME },
   zrodlo: { required: true },
-  porcje: { pattern: /^[1-9]\d*$/ },
+  ilosc: {},
   kostki: { pattern: /^[1-9]\d* x [1-9]\d* ml$/ },
   rodzaj_kostki: { pattern: new RegExp(`^(${BRICK_TYPES.join("|")})$`) },
 };
-const HEADINGS = ["Składniki", "Przygotowanie", "Mrożenie", "Zestawy", "Uwagi"];
-const FREEZING_REQUIRED = ["Porcjowanie", "Trwałość", "Rozmrażanie", "Podgrzewanie"];
-const FREEZING_OPTIONAL = ["Po rozmrożeniu"];
+const HEADINGS = [
+  "Składniki",
+  "Przygotowanie",
+  "Inne sposoby",
+  "Przechowywanie",
+  "Mrożenie",
+  "Zestawy",
+  "Uwagi",
+];
+
+// Name of an alternative method: "W mikrofalówce", "Na parze"
+const METHOD = /^(W|We|Na) \S/;
+
+// Sections with a fixed list of items; "section" makes them mandatory in that part of the book
+const DETAILS = {
+  "Inne sposoby": { required: [], optional: [], methods: true },
+  Przechowywanie: { section: "przetwory", required: ["Gdzie", "Trwałość"], optional: ["Po otwarciu"] },
+  Mrożenie: {
+    section: "mrozenie",
+    required: ["Porcjowanie", "Trwałość", "Rozmrażanie", "Podgrzewanie"],
+    optional: ["Po rozmrożeniu"],
+    methods: true,
+  },
+};
 
 export function splitFrontmatter(source) {
   const match = source.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -46,9 +68,16 @@ function checkMeta(meta, fail) {
   if (meta.dzial === "mrozenie") {
     if (!meta.kostki) fail('freezer recipe needs "kostki", e.g. "8 x 250 ml"');
     if (!meta.rodzaj_kostki) fail('freezer recipe needs "rodzaj_kostki"');
-  } else if (!meta.porcje) {
-    fail('recipe needs "porcje"');
+  } else if (!parseYield(meta.ilosc)) {
+    fail('recipe needs "ilosc", e.g. "12 szt. | po 60 g" or "400 g"');
   }
+}
+
+// "2 słoiki | po 900 ml" -> { amount, note }
+function parseYield(text = "") {
+  const [amountText, note = ""] = text.split("|").map((part) => part.trim());
+  const amount = parseAmount(amountText);
+  return amount && { amount, note };
 }
 
 function splitSections(body, fail) {
@@ -116,15 +145,17 @@ function parsePairs(items, label, fail) {
   });
 }
 
-function checkFreezing(freezing, fail) {
-  const names = freezing.map((item) => item.name);
-  for (const name of FREEZING_REQUIRED) {
-    if (!names.includes(name)) fail(`"Mrożenie" needs "${name}"`);
+function checkDetails(items, heading, bookSection, fail) {
+  const { section, required, optional, methods } = DETAILS[heading];
+  if (!items.length && section !== bookSection) return;
+
+  const names = items.map((item) => item.name);
+  for (const name of required) {
+    if (!names.includes(name)) fail(`"${heading}" needs "${name}"`);
   }
   for (const name of names) {
-    if (![...FREEZING_REQUIRED, ...FREEZING_OPTIONAL].includes(name)) {
-      fail(`unknown item in "Mrożenie": "${name}"`);
-    }
+    const known = [...required, ...optional].includes(name) || (methods && METHOD.test(name));
+    if (!known) fail(`unknown item in "${heading}": "${name}"`);
   }
 }
 
@@ -143,6 +174,8 @@ export function parseRecipe(source, slug) {
 
   const ingredients = parseIngredients(sections["Składniki"] ?? "", fail);
   const steps = list("Przygotowanie", /^\d+\. /);
+  const methods = parsePairs(list("Inne sposoby"), "Inne sposoby", fail);
+  const storage = parsePairs(list("Przechowywanie"), "Przechowywanie", fail);
   const freezing = parsePairs(list("Mrożenie"), "Mrożenie", fail);
   const sets = parsePairs(list("Zestawy"), "Zestawy", fail);
   const notes = list("Uwagi");
@@ -150,11 +183,9 @@ export function parseRecipe(source, slug) {
   if (!lead) fail("missing lead paragraph");
   if (!ingredients.length) fail("no ingredients");
   if (!steps.length) fail("no steps");
-  if (meta.dzial === "mrozenie" || freezing.length) checkFreezing(freezing, fail);
-
-  for (const [, amount] of steps.join("\n").matchAll(/\{([^}]*)\}/g)) {
-    if (!parseAmount(amount)) fail(`unknown amount in step: "{${amount}}"`);
-  }
+  checkDetails(methods, "Inne sposoby", meta.dzial, fail);
+  checkDetails(storage, "Przechowywanie", meta.dzial, fail);
+  checkDetails(freezing, "Mrożenie", meta.dzial, fail);
 
   const [count, size] = (meta.kostki?.match(/\d+/g) ?? []).map(Number);
   const recipe = {
@@ -165,16 +196,27 @@ export function parseRecipe(source, slug) {
     workTime: meta.czas_pracy,
     totalTime: meta.czas_calkowity,
     source: meta.zrodlo,
-    servings: meta.porcje ? Number(meta.porcje) : null,
+    yield: parseYield(meta.ilosc),
     bricks: count ? { count, size, type: meta.rodzaj_kostki } : null,
     lead,
     ingredients,
     steps,
+    methods,
+    storage,
     freezing,
     sets,
     notes,
   };
+
+  for (const [, amount] of recipeTexts(recipe).matchAll(/\{([^}]*)\}/g)) {
+    if (!parseAmount(amount)) fail(`unknown amount in text: "{${amount}}"`);
+  }
   return { recipe, errors };
+}
+
+function recipeTexts({ lead, steps, notes, methods, storage, freezing, sets }) {
+  const pairs = [...methods, ...storage, ...freezing, ...sets].map((item) => item.text);
+  return [lead, ...steps, ...notes, ...pairs].join("\n");
 }
 
 // Checks that need the whole book: sections and [[slug]] links
@@ -188,9 +230,7 @@ export function checkBook(recipes, sections) {
       errors.push(`${recipe.slug}.md: unknown section "${recipe.section}"`);
     }
 
-    const texts = [recipe.lead, ...recipe.steps, ...recipe.notes];
-    texts.push(...[...recipe.freezing, ...recipe.sets].map((item) => item.text));
-    for (const [, target] of texts.join("\n").matchAll(/\[\[([^\]]+)\]\]/g)) {
+    for (const [, target] of recipeTexts(recipe).matchAll(/\[\[([^\]]+)\]\]/g)) {
       if (!slugs.has(target)) errors.push(`${recipe.slug}.md: link to a missing recipe "${target}"`);
     }
     return errors;

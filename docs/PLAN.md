@@ -4,7 +4,8 @@
 
 - [x] Szkielet repo, format przepisu, walidator, generator strony
 - [x] Strona bazowa z działem „Do mrożenia” i szablon przepisu
-- [ ] Uzupełnienie [KUCHNIA.md](KUCHNIA.md)
+- [x] Potrzeby i sprzęt w [KUCHNIA.md](KUCHNIA.md)
+- [x] Działy: wypieki słodkie i słone, przetwory, desery bez pieczenia, dodatki
 - [ ] Pierwsze prawdziwe przepisy
 - [ ] Dopracowanie wyglądu po otrzymaniu inspiracji
 
@@ -17,17 +18,21 @@
 | Strony statyczne działające z `file://` | książka otwiera się bez serwera i internetu |
 | Ilość osobno od nazwy składnika | przeliczanie porcji bez odmiany nazw |
 | Sześć rodzajów kostek, każdy z kolorem | rodzaj decyduje o tym, co z czym połączyć |
+| Wynik przepisu w wadze, objętości albo sztukach, bez liczby osób | porcja na osobę jest trudna do oszacowania |
 | Przykłady poza `recipes/` | książka zawiera tylko prawdziwe przepisy |
 
 ## Do rozstrzygnięcia
 
-- Sposób otwierania książki na telefonie: plik, hosting prywatny albo publiczny.
+- Otwieranie książki na telefonie: odłożone na później.
+- Oznaczenie dań: wegańskie, wegetariańskie, z rybą, z mięsem.
 - Zdjęcia dań: czy mają być i skąd.
-- Kolejne działy.
 
-## Źródła zasad mrożenia
+## Źródła zasad mrożenia i przetworów
 
 - [FSIS: Freezing and Food Safety](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/freezing-and-food-safety)
 - [FSIS: Leftovers and Food Safety](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety)
 - [Ohio State University Extension, HYG-5308](https://ohioline.osu.edu/factsheet/HYG-5308)
+- [Penn State Extension: Let's Preserve Sauerkraut](https://extension.psu.edu/lets-preserve-sauerkraut)
+- [CDC: Home Canning and Botulism](https://www.cdc.gov/foodsafety/communication/home-canning-and-botulism.html)
+- [Penn State: Critical Food Safety Issues](https://webarchive.library.unt.edu/eot2008/20090116135859/http:/foodsafety.cas.psu.edu/Safety_issues.html) (pakowanie próżniowe)
 - [Oregon State University Extension, SP 50-766](https://extension.oregonstate.edu/es/catalog/sp-50-766-foods-do-not-freeze-well)

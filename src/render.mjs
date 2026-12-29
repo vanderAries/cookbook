@@ -1,7 +1,7 @@
 // HTML of every page.
 import { amountHtml, blocks, escapeHtml, inline } from "./markdown.mjs";
 import { BRICK_TYPES } from "./parse.mjs";
-import { unitForm } from "./quantity.mjs";
+import { formatAmount } from "./quantity.mjs";
 
 const BOOK_TITLE = "Książka kucharska";
 const ML_PER_STUD = 62.5;
@@ -58,7 +58,7 @@ function brickWall(recipes) {
 
 function recipeRow(recipe) {
   const { bricks } = recipe;
-  const amount = bricks ? bricksText(bricks) : `${recipe.servings}\u00a0${unitForm(recipe.servings, "porcja")}`;
+  const amount = bricks ? bricksText(bricks) : formatAmount(recipe.yield.amount);
   return `<li><a class="row" href="przepisy/${recipe.slug}.html">
 <span class="row__title">${bricks ? miniBrick(bricks.type) : ""}${escapeHtml(recipe.title)}</span>
 <span class="row__meta">${amount}</span>
@@ -82,36 +82,49 @@ function groupedRecipes(recipes) {
 function homeSection(section, allRecipes) {
   const recipes = allRecipes.filter((recipe) => recipe.section === section.id);
   const freezer = section.id === "mrozenie";
-  const list = freezer ? groupedRecipes(recipes) : recipeList(recipes);
+  const empty = '<p class="empty">Brak przepisów w tym dziale.</p>';
+  const guide = section.guide
+    ? `<details class="guide"><summary>${escapeHtml(section.guideTitle)}</summary><div class="guide__body">${blocks(section.guide)}</div></details>`
+    : "";
 
   return `<section class="chapter" aria-labelledby="${section.id}">
 <div class="chapter__head">
-<h2 id="${section.id}">${escapeHtml(section.title)}</h2>
+<h2 id="${section.id}">${inline(section.title)}</h2>
+<div>
 <p class="lead">${inline(section.lead)}</p>
+${freezer ? "" : recipes.length ? recipeList(recipes) : empty}
 </div>
-${freezer ? brickWall(recipes) : ""}
-${recipes.length ? list : '<p class="empty">Brak przepisów w tym dziale.</p>'}
-${section.guide ? `<div class="guide">${blocks(section.guide)}</div>` : ""}
+</div>
+${freezer ? brickWall(recipes) + (recipes.length ? groupedRecipes(recipes) : empty) : ""}
+${guide}
 </section>`;
 }
 
 export function renderHome({ recipes, sections, demo }) {
-  const body = `<header class="masthead"><h1>${BOOK_TITLE}</h1></header>
+  const links = sections.map(({ id, title }) => `<li><a href="#${id}">${escapeHtml(title)}</a></li>`);
+  const body = `<header class="masthead"><h1>${BOOK_TITLE}</h1><nav aria-label="Działy"><ul>${links.join("")}</ul></nav></header>
 <main>${sections.map((section) => homeSection(section, recipes)).join("\n")}</main>`;
   return page({ title: BOOK_TITLE, root: "", demo, body });
 }
 
 // ---------- recipe ----------
 
-function yieldPanel(recipe) {
-  const { bricks, servings } = recipe;
-  const base = bricks ? bricks.count : servings;
-  const unit = bricks ? "kostka" : "porcja";
+// Half of an odd number of pieces makes no sense, half of a single cake or loaf does
+function isUsefulScale({ min, max, unit }, scale) {
+  const whole = [min, max].every((value) => Number.isInteger(value * scale));
+  return whole || max === 1 || ["g", "ml"].includes(unit);
+}
 
-  const options = SCALES.filter((scale) => Number.isInteger(base * scale)).map((scale) => {
-    const total = base * scale;
+function yieldPanel({ bricks, yield: result }) {
+  const base = bricks?.count;
+  const amount = bricks ? { min: base, max: base, unit: "kostka" } : result.amount;
+
+  const options = SCALES.filter((scale) => isUsefulScale(amount, scale)).map((scale) => {
+    const label = bricks
+      ? `${base * scale}<span class="sr"> kostek</span>`
+      : formatAmount(amount, scale);
     const checked = scale === 1 ? " checked" : "";
-    return `<label><input type="radio" name="scale" value="${scale}"${checked}><span>${total}<span class="sr"> ${unitForm(total, unit)}</span></span></label>`;
+    return `<label><input type="radio" name="scale" value="${scale}"${checked}><span>${label}</span></label>`;
   });
 
   const studs = bricks ? Math.max(1, Math.round(bricks.size / ML_PER_STUD)) : 0;
@@ -122,8 +135,12 @@ function yieldPanel(recipe) {
     ? `<div class="stack" data-count="${base}" aria-hidden="true">${brick.repeat(base)}</div>`
     : "";
 
+  const legend = bricks
+    ? `Kostki po ${bricks.size}\u00a0ml`
+    : `Ilość${result.note ? `, ${inline(result.note)}` : ""}`;
+
   return `<div class="yield">
-<fieldset class="scale"><legend>${bricks ? `Kostki po ${bricks.size}\u00a0ml` : "Porcje"}</legend><div class="scale__options">${options.join("")}</div></fieldset>
+<fieldset class="scale"><legend>${legend}</legend><div class="scale__options">${options.join("")}</div></fieldset>
 ${stack}
 </div>`;
 }
@@ -170,9 +187,10 @@ export function renderRecipe(recipe, { recipes, sections, demo }) {
   const block = (id, title, content) =>
     content ? `<section class="block" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${content}</section>` : "";
 
-  const freezing = recipe.freezing
-    .map(({ name, text }) => `<div><dt>${name}</dt><dd>${inline(text, link)}</dd></div>`)
-    .join("");
+  const details = (items) => {
+    const rows = items.map(({ name, text }) => `<div><dt>${name}</dt><dd>${inline(text, link)}</dd></div>`);
+    return rows.length ? `<dl class="details">${rows.join("")}</dl>` : "";
+  };
 
   const body = `<nav class="crumbs" aria-label="Nawigacja"><a href="../index.html">${BOOK_TITLE}</a> / <a href="../index.html#${section.id}">${escapeHtml(section.title)}</a></nav>
 <main class="recipe ${recipe.bricks ? BRICK_INFO[recipe.bricks.type].css : ""}">
@@ -193,7 +211,9 @@ ${yieldPanel(recipe)}
 <section class="cook__ingredients" aria-labelledby="skladniki"><h2 id="skladniki">Składniki</h2>${recipe.ingredients.map(ingredientGroup).join("")}</section>
 <section aria-labelledby="przygotowanie"><h2 id="przygotowanie">Przygotowanie</h2><ol class="steps">${recipe.steps.map((step) => `<li>${inline(step, link)}</li>`).join("")}</ol></section>
 </div>
-${block("mrozenie", "Mrożenie", freezing && `<dl class="freezing">${freezing}</dl>`)}
+${block("inne-sposoby", "Inne sposoby", details(recipe.methods))}
+${block("przechowywanie", "Przechowywanie", details(recipe.storage))}
+${block("mrozenie", "Mrożenie", details(recipe.freezing))}
 ${block("zestawy", "Zestawy", sets.length ? `<ul class="sets">${sets.map((set) => setItem(set, link)).join("")}</ul>` : "")}
 ${block("uwagi", "Uwagi", recipe.notes.length ? `<ul class="notes">${recipe.notes.map((note) => `<li>${inline(note, link)}</li>`).join("")}</ul>` : "")}
 </main>`;
