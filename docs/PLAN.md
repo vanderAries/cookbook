@@ -20,6 +20,7 @@
 | Ilość osobno od nazwy składnika | przeliczanie porcji bez odmiany nazw |
 | Sześć rodzajów kostek, każdy z kolorem | rodzaj decyduje o tym, co z czym połączyć |
 | Wynik przepisu w wadze, objętości albo sztukach, bez liczby osób | porcja na osobę jest trudna do oszacowania |
+| Osobna strona na dział, wspólny nagłówek z zakładkami i wyszukiwarką | wszystkie działy na jednej stronie to za dużo naraz |
 | Przykłady poza `recipes/` | książka zawiera tylko prawdziwe przepisy |
 
 ## Do rozstrzygnięcia

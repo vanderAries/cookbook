@@ -21,7 +21,8 @@ sections/    działy: tytuł, opis, poradnik
 examples/    przykłady do podglądu szablonu i testów; nie trafiają do książki
 src/         parse (format i walidacja), quantity (ilości i jednostki), search (po nazwie i składnikach),
              markdown, render, style, app
-build.mjs    recipes/ → dist/, z --demo examples/ → dist-demo/
+build.mjs    recipes/ → dist/, z --demo examples/ → dist-demo/; strona na dział i na przepis,
+             pierwszy dział to index.html
 tools/       shot.sh — zrzuty ekranu w headless Chrome → tools/out/
 ```
 

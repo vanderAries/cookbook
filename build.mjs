@@ -4,7 +4,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { checkBook, parseRecipe, splitFrontmatter } from "./src/parse.mjs";
-import { renderHome, renderRecipe } from "./src/render.mjs";
+import { renderRecipe, renderSection, searchIndex, sectionFile } from "./src/render.mjs";
 
 const root = import.meta.dirname;
 const demo = process.argv.includes("--demo");
@@ -46,10 +46,11 @@ async function buildStyles() {
 }
 
 // A classic script, because browsers block ES modules on file://
-async function buildScript() {
+async function buildScript(book) {
   const names = ["quantity.mjs", "search.mjs", "app.js"];
   const sources = await Promise.all(names.map((name) => readFile(join(root, "src", name), "utf8")));
-  return `(() => {\n${sources.join("\n").replace(/^export /gm, "")}\n})();\n`;
+  const index = `const SEARCH_INDEX = ${JSON.stringify(searchIndex(book))};`;
+  return `(() => {\n${index}\n${sources.join("\n").replace(/^export /gm, "")}\n})();\n`;
 }
 
 const sections = await loadSections();
@@ -69,8 +70,10 @@ const book = { recipes, sections, demo };
 await rm(outDir, { recursive: true, force: true });
 await mkdir(join(outDir, "przepisy"), { recursive: true });
 await writeFile(join(outDir, "style.css"), await buildStyles());
-await writeFile(join(outDir, "app.js"), await buildScript());
-await writeFile(join(outDir, "index.html"), renderHome(book));
+await writeFile(join(outDir, "app.js"), await buildScript(book));
+for (const section of sections) {
+  await writeFile(join(outDir, sectionFile(section, sections)), renderSection(section, book));
+}
 for (const recipe of recipes) {
   await writeFile(join(outDir, "przepisy", `${recipe.slug}.html`), renderRecipe(recipe, book));
 }

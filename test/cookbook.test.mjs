@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { inline } from "../src/markdown.mjs";
 import { checkBook, parseRecipe } from "../src/parse.mjs";
 import { formatAmount, parseAmount } from "../src/quantity.mjs";
-import { matchesQuery, normalize } from "../src/search.mjs";
+import { searchRecipes } from "../src/search.mjs";
 
 const example = readFileSync(new URL("../examples/ragu-bolonskie.md", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const errorsOf = (source) => parseRecipe(source, "test").errors.join("\n");
@@ -63,13 +63,18 @@ test("links to missing recipes are reported", () => {
   ]);
 });
 
-test("search ignores case and Polish letters and needs every word", () => {
-  const text = normalize("Curry z ciecierzycą, mleko kokosowe, łuskany groch");
-  assert.ok(matchesQuery(text, "MLEKO curry"));
-  assert.ok(matchesQuery(text, "luskany"));
-  assert.ok(matchesQuery(text, "ciecierzycą"));
-  assert.ok(!matchesQuery(text, "curry ryż"));
-  assert.ok(!matchesQuery(text, "kos"));
+test("search covers titles and ingredients, ignoring case and Polish letters", () => {
+  const recipes = [
+    { title: "Curry", keywords: "danie", ingredients: ["mleko kokosowe", "łuskany groch"] },
+    { title: "Kokosowe kulki", keywords: "", ingredients: ["wiórki kokosowe", "miód"] },
+  ];
+  const find = (query) => searchRecipes(recipes, query).map(({ recipe, ingredients }) => [recipe.title, ingredients]);
+
+  assert.deepEqual(find("LUSK curry"), [["Curry", ["łuskany groch"]]]);
+  assert.deepEqual(find("kokos"), [["Kokosowe kulki", []], ["Curry", ["mleko kokosowe"]]]);
+  assert.deepEqual(find("curry miód"), []);
+  assert.deepEqual(find("leko"), []);
+  assert.deepEqual(find("  "), []);
 });
 
 test("inline text is escaped", () => {

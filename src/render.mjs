@@ -2,7 +2,6 @@
 import { amountHtml, blocks, escapeHtml, inline } from "./markdown.mjs";
 import { BRICK_TYPES } from "./parse.mjs";
 import { formatAmount } from "./quantity.mjs";
-import { normalize } from "./search.mjs";
 
 const BOOK_TITLE = "Książka kucharska";
 const ML_PER_STUD = 62.5;
@@ -16,6 +15,32 @@ const BRICK_INFO = {
   warzywa: { css: "veg", group: "Warzywa", text: "gotowa porcja do talerza" },
   bulion: { css: "stock", group: "Buliony", text: "baza zupy albo sosu" },
 };
+
+// The first section opens as the front page
+export function sectionFile(section, sections) {
+  return section === sections[0] ? "index.html" : `${section.id}.html`;
+}
+
+function masthead({ root, section, book, small }) {
+  const { recipes, sections } = book;
+  const current = small ? "true" : "page";
+  const tabs = sections.map((item) => {
+    const state = item === section ? ` aria-current="${current}"` : "";
+    return `<li><a href="${root}${sectionFile(item, sections)}"${state}>${escapeHtml(item.title)}</a></li>`;
+  });
+  const search = `<div class="search" role="search" data-root="${root}">
+<label for="szukaj">Szukaj po nazwie lub składniku</label>
+<input id="szukaj" type="text" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="wyniki" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+<div class="options" id="wyniki" role="listbox" aria-label="Pasujące przepisy" hidden></div>
+<p class="search__status" role="status"></p>
+</div>`;
+
+  return `<header class="masthead${small ? " masthead--small" : ""}">
+<p class="masthead__title"><a href="${root}index.html">${BOOK_TITLE}</a></p>
+${recipes.length ? search : ""}
+<nav class="tabs" aria-label="Działy"><ul>${tabs.join("")}</ul></nav>
+</header>`;
+}
 
 function page({ title, root, demo, body }) {
   const banner = demo ? '<p class="demo">Podgląd na przykładowych przepisach</p>' : "";
@@ -44,7 +69,7 @@ function bricksText({ count, size }) {
   return `${count} × ${size}\u00a0ml`;
 }
 
-// ---------- home ----------
+// ---------- section ----------
 
 function brickWall(recipes) {
   const bricks = BRICK_TYPES.map((type) => {
@@ -57,17 +82,10 @@ function brickWall(recipes) {
   return `<ul class="wall">${bricks.join("")}</ul>`;
 }
 
-// Title, brick type and ingredients
-function searchText({ title, bricks, ingredients }) {
-  const names = ingredients.flatMap((group) => group.items.map((item) => item.name));
-  const type = bricks ? [bricks.type, BRICK_INFO[bricks.type].group] : [];
-  return normalize([title, ...type, ...names].join(" "));
-}
-
 function recipeRow(recipe) {
   const { bricks } = recipe;
   const amount = bricks ? bricksText(bricks) : formatAmount(recipe.yield.amount);
-  return `<li data-search="${escapeHtml(searchText(recipe))}"><a class="row" href="przepisy/${recipe.slug}.html">
+  return `<li><a class="row" href="przepisy/${recipe.slug}.html">
 <span class="row__title">${bricks ? miniBrick(bricks.type) : ""}${escapeHtml(recipe.title)}</span>
 <span class="row__meta">${amount}</span>
 <span class="row__meta">${recipe.workTime} pracy</span>
@@ -83,21 +101,22 @@ function groupedRecipes(recipes) {
     const group = recipes.filter((recipe) => recipe.bricks?.type === type);
     if (!group.length) return "";
     const { css, group: name } = BRICK_INFO[type];
-    return `<section class="group" id="${css}"><h3>${name}</h3>${recipeList(group)}</section>`;
+    return `<section class="group" id="${css}"><h2>${name}</h2>${recipeList(group)}</section>`;
   }).join("");
 }
 
-function homeSection(section, allRecipes) {
-  const recipes = allRecipes.filter((recipe) => recipe.section === section.id);
+export function renderSection(section, book) {
+  const recipes = book.recipes.filter((recipe) => recipe.section === section.id);
   const freezer = section.id === "mrozenie";
   const empty = '<p class="empty">Brak przepisów w tym dziale.</p>';
   const guide = section.guide
     ? `<details class="guide"><summary>${escapeHtml(section.guideTitle)}</summary><div class="guide__body">${blocks(section.guide)}</div></details>`
     : "";
 
-  return `<section class="chapter" aria-labelledby="${section.id}">
-<div class="chapter__head">
-<h2 id="${section.id}">${inline(section.title)}</h2>
+  const body = `${masthead({ root: "", section, book })}
+<main>
+<div class="section__head">
+<h1>${inline(section.title)}</h1>
 <div>
 <p class="lead">${inline(section.lead)}</p>
 ${freezer ? "" : recipes.length ? recipeList(recipes) : empty}
@@ -105,19 +124,23 @@ ${freezer ? "" : recipes.length ? recipeList(recipes) : empty}
 </div>
 ${freezer ? brickWall(recipes) + (recipes.length ? groupedRecipes(recipes) : empty) : ""}
 ${guide}
-</section>`;
+</main>`;
+  return page({ title: `${section.title} — ${BOOK_TITLE}`, root: "", demo: book.demo, body });
 }
 
-export function renderHome({ recipes, sections, demo }) {
-  const links = sections.map(({ id, title }) => `<li><a href="#${id}">${escapeHtml(title)}</a></li>`);
-  const search = `<div class="search" role="search">
-<label for="szukaj">Szukaj po nazwie lub składniku</label>
-<input id="szukaj" type="search" autocomplete="off" spellcheck="false">
-<p class="search__status" role="status"></p>
-</div>`;
-  const body = `<header class="masthead"><h1>${BOOK_TITLE}</h1>${recipes.length ? search : ""}<nav aria-label="Działy"><ul>${links.join("")}</ul></nav></header>
-<main>${sections.map((section) => homeSection(section, recipes)).join("\n")}</main>`;
-  return page({ title: BOOK_TITLE, root: "", demo, body });
+// Data for the search box
+export function searchIndex({ recipes, sections }) {
+  return recipes.map(({ slug, title, section, bricks, ingredients }) => {
+    const info = bricks && BRICK_INFO[bricks.type];
+    return {
+      slug,
+      title,
+      section: sections.find((item) => item.id === section).title,
+      css: info?.css,
+      keywords: bricks ? `${bricks.type} ${info.group}` : "",
+      ingredients: ingredients.flatMap((group) => group.items.map((item) => item.name)),
+    };
+  });
 }
 
 // ---------- recipe ----------
@@ -182,7 +205,8 @@ function setItem({ name, text }, link) {
   return `<li><h3>${escapeHtml(name)}</h3><p>${parts.join(" ")}</p></li>`;
 }
 
-export function renderRecipe(recipe, { recipes, sections, demo }) {
+export function renderRecipe(recipe, book) {
+  const { recipes, sections, demo } = book;
   const bySlug = new Map(recipes.map((item) => [item.slug, item]));
   const section = sections.find((item) => item.id === recipe.section);
   const link = (slug) => {
@@ -205,7 +229,7 @@ export function renderRecipe(recipe, { recipes, sections, demo }) {
     return rows.length ? `<dl class="details">${rows.join("")}</dl>` : "";
   };
 
-  const body = `<nav class="crumbs" aria-label="Nawigacja"><a href="../index.html">${BOOK_TITLE}</a> / <a href="../index.html#${section.id}">${escapeHtml(section.title)}</a></nav>
+  const body = `${masthead({ root: "../", section, book, small: true })}
 <main class="recipe ${recipe.bricks ? BRICK_INFO[recipe.bricks.type].css : ""}">
 <header class="recipe__head">
 <div>
